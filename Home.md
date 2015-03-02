@@ -8,7 +8,13 @@ xamoom-ios-sdk is a framework for the xamoom-cloud api. So you can write your ow
 - Installing
 - API Documentation (master branch)
 
+# Support & Community
+- App Showcase
+- Google Group
+- xamoom-ios-sdk Tag on StackOverflow
+
 # Developer Documentation
 - Contributing
 
 # Version History
+* xamoom-ios-sdk 0.1 - Released ...
