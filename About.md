@@ -1,1 +1,0 @@
-About xamoom-ios-api.
