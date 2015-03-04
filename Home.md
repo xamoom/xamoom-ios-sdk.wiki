@@ -4,7 +4,7 @@ xamoom-ios-sdk is a framework for the xamoom-cloud api. So you can write your ow
 
 [xamoom Homepage](www.xamoom.com)
 
-[xamoom-ios-sdk Github Page](http://xamoom.github.io/xamoom-ios-sdk/)
+[Github Page](http://xamoom.github.io/xamoom-ios-sdk/)
 
 # Getting Started
 - [Installing](https://github.com/xamoom/xamoom-ios-sdk/wiki/Installing)
