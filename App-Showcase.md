@@ -1,6 +1,6 @@
 Here are apps working with xamoom-ios-sdk.
 
-* [pingeborg App](https://github.com/xamoom/xamoom-pingeborg-ios)
+* [pingeb.org App](https://github.com/xamoom/xamoom-pingeborg-ios)
 
 
 If you developed an app with our xamoom-ios-sdk, please let us know.
