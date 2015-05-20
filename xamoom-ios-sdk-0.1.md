@@ -1,1 +1,0 @@
-xamoom-ios-sdk 0.1
