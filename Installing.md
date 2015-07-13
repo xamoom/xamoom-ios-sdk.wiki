@@ -7,8 +7,7 @@ Download the xamoom-ios-sdk and add it to your project. Don't forget to install 
 
 Add in your podfile
 
-    platform :ios, '7.0'
-    pod 'xamoom-ios-sdk'
+    pod 'xamoom-ios-sdk', '~> 1.1'
 
 Install pods via terminal
 
@@ -16,4 +15,9 @@ Install pods via terminal
 
 ### API Key
 
-Copy your api key in a file named **api.txt** and add it to your bundle.
+Set your api key.
+
+```objective-c
+//set your api key
+[[XMMEnduserApi sharedInstance] setApiKey:kApiKey];
+```
