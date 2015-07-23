@@ -7,6 +7,7 @@ xamoom connects physical places and real life objects with content items. This m
 
 # Getting Started
 - [Installing](https://github.com/xamoom/xamoom-ios-sdk/wiki/Installing)
+- [API Calls](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls)
 - [API Documentation](http://xamoom.github.io/xamoom-ios-sdk/docs/html/index.html)
 
 # App Showcase
