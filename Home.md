@@ -19,4 +19,4 @@ If you developed an app with our xamoom-ios-sdk, please let us know: [apps@xamoo
 - [Contributing](https://github.com/xamoom/xamoom-ios-sdk/wiki/Contributing)
 
 # Version History
-* [xamoom-ios-sdk 1.0](https://github.com/xamoom/xamoom-ios-sdk/wiki/xamoom-ios-sdk-1.0) - Released ...
+* [xamoom-ios-sdk 1.1.7](#) - Released 2015-07-22
