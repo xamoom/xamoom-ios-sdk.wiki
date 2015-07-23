@@ -29,7 +29,7 @@ First import the xamoom-ios-sdk
 
 Then set your API Key
 ```objective-c
-  [[XMMEnduserApi sharedInstance] setApiKey:@"00000000-0000-0000-0000-000000000000"];
+[[XMMEnduserApi sharedInstance] setApiKey:@"00000000-0000-0000-0000-000000000000"];
 ```
 
 ## Make your first call
