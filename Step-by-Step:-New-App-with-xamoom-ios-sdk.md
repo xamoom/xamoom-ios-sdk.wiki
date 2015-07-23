@@ -22,12 +22,12 @@ Open the new project.
 
 ## Set you API key
 
-First import 
+First import the xamoom-ios-sdk
 ```objective-c
 #import <xamoom-ios-sdk/XMMEnduserApi.h>
 ```
 
-Set your API Key
+Then set your API Key
 ```objective-c
   [[XMMEnduserApi sharedInstance] setApiKey:@"00000000-0000-0000-0000-000000000000"];
 ```
