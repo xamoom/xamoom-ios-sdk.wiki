@@ -16,7 +16,7 @@ Add xamoom-ios-sdk in your Podfile
 
 Install pod 
 
-```pod install````
+```pod install```
 
 Open the new project.
 
