@@ -12,7 +12,7 @@ Open the Podfile and change the ios version to 8.0
 
 Add xamoom-ios-sdk in your Podfile
 
-```pod 'xamoom-ios-sdk', '~> 1.1.7'```
+```pod 'xamoom-ios-sdk', '~> 1.2.0'```
 
 Install pod 
 
@@ -29,7 +29,7 @@ First import the xamoom-ios-sdk
 
 Then set your API Key
 ```objective-c
-[[XMMEnduserApi sharedInstance] setApiKey:@"00000000-0000-0000-0000-000000000000"];
+[[XMMEnduserApi sharedInstance] setApiKey:kApiKey];
 ```
 
 ## Make your first call
