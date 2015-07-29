@@ -13,7 +13,6 @@ pod 'xamoom-ios-sdk', '~> 1.2.1'
 * Added AppStore, PlayStore, WindowsStore LinkTypes
 * Changed displaying SVGs
 * SVGs can now be saved (Long-Click on image)
-*
 * Removed unused code
 * Changed some NSStrings to int (LinkType, ContentBlockType, etc)
 
