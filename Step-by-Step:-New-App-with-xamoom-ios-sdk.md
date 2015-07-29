@@ -41,3 +41,61 @@ Then set your API Key
     NSLog(@"Error: %@", error.message);
   }];
 ```
+
+## XMMContentBlocks
+
+The fastest way to display content from the xamoom system is the XMMContentBlocks.
+
+### Init
+
+Import XMMContentBlocks.h
+
+```objective-c
+#import <xamoom-ios-sdk/XMMContentBlocks.h>
+```
+
+Initialize XMMContentBlocks with language and screenSize.
+
+Set the delegate and a linkColor.
+```objective-c
+self.contentBlocks = [[XMMContentBlocks alloc] initWithLanguage:[XMMEnduserApi sharedInstance].systemLanguage withWidth:self.view.frame.size.width];
+self.contentBlocks.delegate = self;
+self.contentBlocks.linkColor = [UIColor redColor];
+```
+
+Adopt the XMMContentBlocksDelegate
+
+```objective-c
+@interface ViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, XMMContentBlocksDelegate>
+```
+
+Implement the XMMContentBlocksDelegate method
+```objective-c
+- (void)reloadTableViewForContentBlocks {
+  [self.tableView reloadData];
+}
+```
+
+Update your TableView methods 
+
+```objective-c
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+  return self.contentBlocks.itemsToDisplay[indexPath.row];
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+  return self.contentBlocks.itemsToDisplay.count;
+}
+```
+
+### Display your results
+
+Depending on you result, call either
+
+```objective-c
+-(void)displayContentBlocksByIdResult:(XMMResponseGetById *)idResult;
+```
+or 
+```objective-c
+- (void)displayContentBlocksByLocationIdentifierResult:(XMMResponseGetByLocationIdentifier *)locationIdentifierResult;
+```
