@@ -20,7 +20,7 @@ Install pod
 
 Open the new project.
 
-## Set you API key
+## Set your API key
 
 First import the xamoom-ios-sdk
 ```objective-c
