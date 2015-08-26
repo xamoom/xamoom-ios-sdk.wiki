@@ -89,6 +89,7 @@ Update your TableView methods
 ```
 
 Handle ContentContentBlock Clicks
+
 ```objective-c
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
   [tableView deselectRowAtIndexPath:indexPath animated:NO];
@@ -98,6 +99,14 @@ Handle ContentContentBlock Clicks
     NSLog(@"ContentId: %@", cell.contentId);
     //open new view with contentId
   }
+}
+```
+
+Call notification when view gets closed:
+
+```objective-c
+- (void)viewWillDisappear:(BOOL)animated {
+  [[NSNotificationCenter defaultCenter] postNotificationName:@"pauseAllSounds" object:self];
 }
 ```
 
