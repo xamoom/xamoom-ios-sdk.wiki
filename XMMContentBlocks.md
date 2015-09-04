@@ -2,20 +2,20 @@ xamoom has a lot of different contentBlocks. With XMMContentBlocks you have a ea
 
 ## Init
 
-´´´objective-c
+```objective-c
 XMMContentBlocks *contentBlocks = [[XMMContentBlocks alloc] initWithLanguage:[XMMEnduserApi sharedInstance].systemLanguage withWidth:self.tableView.bounds.size.width];
-´´´
+```
 
 ## Settings
 
-´´´objective-c
+```objective-c
 contentBlocks.linkColor = [UIColor redColor];
 contentBlocks.showAllStoreLinks = YES;
-´´´
+```
 
 ## Display content
 
-´´´objective-c
+```objective-c
 //with XMMContentById
 [self.contentBlocks displayContentBlocksWithIdResult:result];
 
@@ -24,12 +24,12 @@ contentBlocks.showAllStoreLinks = YES;
 
 //with XMMContent
 [self.contentBlocks displayContentBlocksWith:content];
-´´´
+```
 
 ## Change FontSize
 
-´´´objective-c
+```objective-c
 [contentBlocks updateFontSizeTo:NormalFontSize];
 [contentBlocks updateFontSizeTo:BigFontSize];
 [contentBlocks updateFontSizeTo:BiggerFontSize];
-´´´
+```
