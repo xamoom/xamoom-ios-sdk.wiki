@@ -22,12 +22,14 @@ pod 'xamoom-ios-sdk', '~> 1.3.2'
 ### Replaced youtubeUrl with videoUrl
 
 **XMMContentBlockType2**
+
 Property youtubeUrl is replaced with videoUrl.
 videoUrl can be a youtubeUrl or another video url.
 
 ### Added imageScaling
 
 **XMMContentBlockType3**
+
 New property 'scaleX'. Value between 0 and 100. Determining the width in percent.
 If 50, the width should be 50% of the actual width.
 
