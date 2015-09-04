@@ -12,7 +12,7 @@ Open the Podfile and change the ios version to 8.0
 
 Add xamoom-ios-sdk in your Podfile
 
-```pod 'xamoom-ios-sdk', '~> 1.2.1'```
+```pod 'xamoom-ios-sdk', '~> 1.3.2'```
 
 Install pod 
 
@@ -115,11 +115,11 @@ Call notification when view gets closed:
 Depending on you result, call either
 
 ```objective-c
--(void)displayContentBlocksByIdResult:(XMMResponseGetById *)idResult;
+-(void)displayContentBlocksWithIdResult:(XMMResponseGetById *)idResult;
 ```
 or 
 ```objective-c
-- (void)displayContentBlocksByLocationIdentifierResult:(XMMResponseGetByLocationIdentifier *)locationIdentifierResult;
+- (void)displayContentBlocksWithLocationIdentifierResult:(XMMResponseGetByLocationIdentifier *)locationIdentifierResult;
 ```
 
 ### Landscape mode for Videoplayer
