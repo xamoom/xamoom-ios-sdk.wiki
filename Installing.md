@@ -21,3 +21,18 @@ Install pods via terminal
 //set your api key
 [[XMMEnduserApi sharedInstance] setApiKey:kApiKey];
 ```
+
+## Make your first call
+
+Grab a contentId from your [xamoom-system](https://xamoom.net/) (open a page and copy id from url) and make your first call like this:
+
+```objective-c
+//make your call
+[[XMMEnduserApi sharedInstance] contentWithContentId:kContentId includeStyle:YES includeMenu:YES withLanguage:[XMMEnduserApi sharedInstance].systemLanguage full:YES
+                                            completion:^(XMMResponseGetById *result){
+                                              NSLog(@"finishedLoadDataById: %@", result.description);
+                                            } error:^(XMMError *error) {
+                                              NSLog(@"LoadDataById Error: %@", error.message);
+                                            }
+   ];
+```
