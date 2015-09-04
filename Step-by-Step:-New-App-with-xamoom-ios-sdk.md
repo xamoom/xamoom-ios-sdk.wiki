@@ -121,3 +121,37 @@ or
 ```objective-c
 - (void)displayContentBlocksByLocationIdentifierResult:(XMMResponseGetByLocationIdentifier *)locationIdentifierResult;
 ```
+
+### Landscape mode for Videoplayer
+
+When your app is portrait only, but you want to watch videos in landscape mode, than copy this code in your AppDelegate.m. 
+
+```objective-c
+- (NSUInteger) application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
+  if ([[window.rootViewController presentedViewController]
+       isKindOfClass:[MPMoviePlayerViewController class]] || [[window.rootViewController presentedViewController] isKindOfClass:NSClassFromString(@"MPInlineVideoFullscreenViewController")] || [[window.rootViewController presentedViewController] isKindOfClass:NSClassFromString(@"AVFullScreenViewController")]) {
+    
+    return UIInterfaceOrientationMaskAllButUpsideDown;
+  }else {
+    
+    if ([[window.rootViewController presentedViewController]
+         isKindOfClass:[UINavigationController class]]) {
+      
+      // look for it inside UINavigationController
+      UINavigationController *nc = (UINavigationController *)[window.rootViewController presentedViewController];
+      
+      // is at the top?
+      if ([nc.topViewController isKindOfClass:[MPMoviePlayerViewController class]]) {
+        return UIInterfaceOrientationMaskAllButUpsideDown;
+        
+        // or it's presented from the top?
+      } else if ([[nc.topViewController presentedViewController]
+                  isKindOfClass:[MPMoviePlayerViewController class]]) {
+        return UIInterfaceOrientationMaskAllButUpsideDown;
+      }
+    }
+  }
+  
+  return UIInterfaceOrientationMaskPortrait;
+}
+```
