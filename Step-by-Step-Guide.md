@@ -93,8 +93,8 @@ Handle ContentContentBlock Clicks
 ```objective-c
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
   [tableView deselectRowAtIndexPath:indexPath animated:NO];
-  if ([(self.contentBlocks.itemsToDisplay)[indexPath.row] isKindOfClass:[ContentBlockTableViewCell class]]) {
-    ContentBlockTableViewCell *cell = (self.contentBlocks.itemsToDisplay)[indexPath.row];
+  if ([(self.contentBlocks.itemsToDisplay)[indexPath.row] isKindOfClass:[XMMContentBlockType6 class]]) {
+    XMMContentBlockType6 *cell = (self.contentBlocks.itemsToDisplay)[indexPath.row];
     
     NSLog(@"ContentId: %@", cell.contentId);
     //open new view with contentId
