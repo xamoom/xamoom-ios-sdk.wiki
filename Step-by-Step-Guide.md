@@ -54,6 +54,16 @@ Import XMMContentBlocks.h
 #import <xamoom-ios-sdk/XMMContentBlocks.h>
 ```
 
+Setup the tableView 
+```objective-c
+//setup tableView
+self.tableView.delegate = self;
+self.tableView.dataSource = self;
+[self.tableView setSeparatorStyle:UITableViewCellSeparatorStyleNone];
+self.tableView.rowHeight = UITableViewAutomaticDimension;
+self.tableView.estimatedRowHeight = 150.0;
+```
+
 Initialize XMMContentBlocks with language and screenSize.
 
 Set the delegate and a linkColor.
