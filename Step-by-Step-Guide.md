@@ -1,5 +1,3 @@
-## Create a new project in Xcode
-
 ## Initialize cocoapods
 
 Open a terminal, navigate to your project and type:
