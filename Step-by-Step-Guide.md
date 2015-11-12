@@ -91,3 +91,24 @@ Call notification when view gets closed:
 ```objective-c
 self.contentBlocks.content = result.content;
 ```
+
+### Settings
+
+You can change the linkColor of XMMContentBlocks:
+
+```objective-c
+self.contentBlocks.linkColor = [UIColor greenColor];
+```
+
+Normally we hide Windows und Playstore app links. Display them:
+```objective-c
+self.contentBlocks.showAllStoreLinks = true;
+```
+
+### Change the fontSize
+
+Update the fontsize with `updateFontSizeTo:`.
+
+```objective-c
+[self.contentBlocks updateFontSizeTo:BigFontSize];
+```
