@@ -73,7 +73,7 @@ Adopt the XMMContentBlocksDelegate
 
 Implement the XMMContentBlocksDelegate method
 ```objective-c
- (void)didClickContentBlock:(NSString *)contentId {
+- (void)didClickContentBlock:(NSString *)contentId {
   //open new ViewController with contentId
 }
 ```
