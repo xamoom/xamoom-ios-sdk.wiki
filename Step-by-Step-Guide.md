@@ -54,24 +54,18 @@ Import XMMContentBlocks.h
 #import <xamoom-ios-sdk/XMMContentBlocks.h>
 ```
 
-Setup the tableView 
+Setup the XMMContentBlocks 
 ```objective-c
 //setup tableView
-self.tableView.delegate = self;
-self.tableView.dataSource = self;
-[self.tableView setSeparatorStyle:UITableViewCellSeparatorStyleNone];
-self.tableView.rowHeight = UITableViewAutomaticDimension;
-self.tableView.estimatedRowHeight = 150.0;
+self.contentBlocks = [[XMMContentBlocks alloc] initWithTableView:self.tableView
+                                                          language:[XMMEnduserApi sharedInstance].systemLanguage];
+
+self.contentBlocks.delegate = self;
+self.tableView.delegate = self.contentBlocks;
+self.tableView.dataSource = self.contentBlocks;
 ```
 
 Initialize XMMContentBlocks with language and screenSize.
-
-Set the delegate and a linkColor.
-```objective-c
-self.contentBlocks = [[XMMContentBlocks alloc] initWithLanguage:[XMMEnduserApi sharedInstance].systemLanguage withWidth:self.view.frame.size.width];
-self.contentBlocks.delegate = self;
-self.contentBlocks.linkColor = [UIColor redColor];
-```
 
 Adopt the XMMContentBlocksDelegate
 
@@ -81,34 +75,8 @@ Adopt the XMMContentBlocksDelegate
 
 Implement the XMMContentBlocksDelegate method
 ```objective-c
-- (void)reloadTableViewForContentBlocks {
-  [self.tableView reloadData];
-}
-```
-
-Update your TableView methods 
-
-```objective-c
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-  return self.contentBlocks.itemsToDisplay[indexPath.row];
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-  return self.contentBlocks.itemsToDisplay.count;
-}
-```
-
-Handle ContentContentBlock Clicks
-
-```objective-c
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-  [tableView deselectRowAtIndexPath:indexPath animated:NO];
-  if ([(self.contentBlocks.itemsToDisplay)[indexPath.row] isKindOfClass:[XMMContentBlockType6 class]]) {
-    XMMContentBlockType6 *cell = (self.contentBlocks.itemsToDisplay)[indexPath.row];
-    
-    NSLog(@"ContentId: %@", cell.contentId);
-    //open new view with contentId
-  }
+ (void)didClickContentBlock:(NSString *)contentId {
+  //open new ViewController with contentId
 }
 ```
 
@@ -122,46 +90,6 @@ Call notification when view gets closed:
 
 ### Display your results
 
-Depending on you result, call either
-
 ```objective-c
--(void)displayContentBlocksWithIdResult:(XMMResponseGetById *)idResult;
-```
-or 
-```objective-c
-- (void)displayContentBlocksWithLocationIdentifierResult:(XMMResponseGetByLocationIdentifier *)locationIdentifierResult;
-```
-
-### Landscape mode for Videoplayer
-
-When your app is portrait only, but you want to watch videos in landscape mode, than copy this code in your AppDelegate.m. 
-
-```objective-c
-- (NSUInteger) application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
-  if ([[window.rootViewController presentedViewController]
-       isKindOfClass:[MPMoviePlayerViewController class]] || [[window.rootViewController presentedViewController] isKindOfClass:NSClassFromString(@"MPInlineVideoFullscreenViewController")] || [[window.rootViewController presentedViewController] isKindOfClass:NSClassFromString(@"AVFullScreenViewController")]) {
-    
-    return UIInterfaceOrientationMaskAllButUpsideDown;
-  }else {
-    
-    if ([[window.rootViewController presentedViewController]
-         isKindOfClass:[UINavigationController class]]) {
-      
-      // look for it inside UINavigationController
-      UINavigationController *nc = (UINavigationController *)[window.rootViewController presentedViewController];
-      
-      // is at the top?
-      if ([nc.topViewController isKindOfClass:[MPMoviePlayerViewController class]]) {
-        return UIInterfaceOrientationMaskAllButUpsideDown;
-        
-        // or it's presented from the top?
-      } else if ([[nc.topViewController presentedViewController]
-                  isKindOfClass:[MPMoviePlayerViewController class]]) {
-        return UIInterfaceOrientationMaskAllButUpsideDown;
-      }
-    }
-  }
-  
-  return UIInterfaceOrientationMaskPortrait;
-}
+self.contentBlocks.content = result.content;
 ```
