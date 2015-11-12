@@ -56,7 +56,7 @@ Import XMMContentBlocks.h
 
 Setup the XMMContentBlocks 
 ```objective-c
-//setup tableView
+//setup XMMContentBlocks
 self.contentBlocks = [[XMMContentBlocks alloc] initWithTableView:self.tableView
                                                           language:[XMMEnduserApi sharedInstance].systemLanguage];
 
@@ -64,8 +64,6 @@ self.contentBlocks.delegate = self;
 self.tableView.delegate = self.contentBlocks;
 self.tableView.dataSource = self.contentBlocks;
 ```
-
-Initialize XMMContentBlocks with language and screenSize.
 
 Adopt the XMMContentBlocksDelegate
 
