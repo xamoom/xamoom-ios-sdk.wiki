@@ -4,8 +4,8 @@
 | parameter | description |
 | --- | --- |
 | contentId | The id of the content from xamoom backend |
-| style | True or False for returning the style from xamoom backend as [XMMResponseStyle](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseStyle.html)
-| menu | True or False for returning the menu from xamoom backend as Array of [XMMResponseMenuItem](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseGetSpotMapItem.html)
+| style | True or False for returning the style from xamoom backend as [XMMSpot](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMSpot.html)
+| menu | True or False for returning the menu from xamoom backend as Array of [XMMMenuItem](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMMenuItem.html)
 | language | The requested language of the content from xamoom backend
 | full | True or false for returning “unsynced” data or not
 | completionHandler	| CompletionHandler returns the result
@@ -13,14 +13,14 @@
 
 #### Response
 
-The response is a [XMMReponseGetById](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseGetById.html) object.
+The response is a [XMMContentById](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMContentById.html) object.
 
 #### Example 
 
 ```objective-c
 //make your call
 [[XMMEnduserApi sharedInstance] contentWithContentId:kContentId includeStyle:YES includeMenu:YES withLanguage:[XMMEnduserApi sharedInstance].systemLanguage full:YES
-                                            completion:^(XMMResponseGetById *result){
+                                            completion:^(XMMContentById *result){
                                               NSLog(@"finishedLoadDataById: %@", result.description);
                                             } error:^(XMMError *error) {
                                               NSLog(@"LoadDataById Error: %@", error.message);
@@ -28,28 +28,28 @@ The response is a [XMMReponseGetById](http://xamoom.github.io/xamoom-ios-sdk/doc
    ];
 ```
 
-### [contentWithLocationIdentifier: includeStyle: includeMenu: withLanguage: completion: error:](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMEnduserApi.html#//api/name/contentWithLocationIdentifier:includeStyle:includeMenu:withLanguage:completion:error:)
+### [contentWithLocationIdentifier: majorId: includeStyle: includeMenu: withLanguage: completion: error: ](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMEnduserApi.html#//api/name/contentWithLocationIdentifier:majorId:includeStyle:includeMenu:withLanguage:completion:error:)
 
 #### Parameters
 | parameter | description |
 | --- | --- |
 | locationIdentifier | The locationidentifier (code saved on NFC or QR) of the marker from xamoom backend |
-| style | True or False for returning the style from xamoom backend as [XMMResponseStyle](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseStyle.html)
-| menu | True or False for returning the menu from xamoom backend as Array of [XMMResponseMenuItem](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseGetSpotMapItem.html)
+| style | True or False for returning the style from xamoom backend as [XMMSpot](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMSpot.html)
+| menu | True or False for returning the menu from xamoom backend as Array of [XMMMenuItem](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMMenuItem.html)
 | language | The requested language of the content from xamoom backend
 | completionHandler	| CompletionHandler returns the result
 | errorHandler | ErrorHandler returns an error if one occures
 
 #### Response
 
-The response is a [XMMResponseGetByLocationIdentifier](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseGetByLocationIdentifier.html) object.
+The response is a [XMMContentByLocationIdentifier](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMContentByLocationIdentifier.html) object.
 
 #### Example 
 
 ```objective-c
 //make your call
-[[XMMEnduserApi sharedInstance] contentWithLocationIdentifier:kLocationIdentifier includeStyle:YES includeMenu:YES withLanguage:[XMMEnduserApi sharedInstance].systemLanguage
-                                                     completion:^(XMMResponseGetByLocationIdentifier *result){
+[[XMMEnduserApi sharedInstance] contentWithLocationIdentifier:kLocationIdentifier withMajor:"" includeStyle:YES includeMenu:YES withLanguage:[XMMEnduserApi sharedInstance].systemLanguage
+                                                     completion:^(XMMContentByLocationIdentifier *result){
                                                        NSLog(@"finishedLoadDataByLocationIdentifier: %@", result.description);
                                                        self.outputTextView.text = result.description;
                                                      } error:^(XMMError *error) {
@@ -70,14 +70,14 @@ The response is a [XMMResponseGetByLocationIdentifier](http://xamoom.github.io/x
 
 #### Response
 
-The response is a [XMMResponseGetByLocation](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseGetByLocation.html) object.
+The response is a [XMMContentByLocation](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMContentByLocation.html) object.
 
 #### Example 
 
 ```objective-c
 //make your call
 [[XMMEnduserApi sharedInstance] contentWithLat:@"46.615" withLon:@"14.263" withLanguage:[XMMEnduserApi sharedInstance].systemLanguage
-                                      completion:^(XMMResponseGetByLocation *result){
+                                      completion:^(XMMContentByLocation *result){
                                         NSLog(@"finishedLoadDataByLocation: %@", result.description);
                                       } error:^(XMMError *error) {
                                         NSLog(@"LoadDataByLocation Error: %@", error.message);
@@ -97,14 +97,14 @@ The response is a [XMMResponseGetByLocation](http://xamoom.github.io/xamoom-ios-
 
 #### Response
 
-The response is a [XMMResponseGetSpotMap](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseGetSpotMap.html) object.
+The response is a [XMMSpotMap](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMSpotMap.html) object.
 
 #### Example 
 
 ```objective-c
 //make your call
 [[XMMEnduserApi sharedInstance] spotMapWithMapTags:@[@"Cars",@"Banks"] withLanguage:[XMMEnduserApi sharedInstance].systemLanguage
-                                           completion:^(XMMResponseGetSpotMap *result) {
+                                           completion:^(XMMSpotMap *result) {
                                              NSLog(@"finishedGetSpotMap: %@", result.description);
                                            } error:^(XMMError *error) {
                                              NSLog(@"GetSpotMap Error: %@", error.message);
@@ -126,14 +126,14 @@ The response is a [XMMResponseGetSpotMap](http://xamoom.github.io/xamoom-ios-sdk
 
 #### Response
 
-The response is a [XMMResponseContentList](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseContentList.html) object.
+The response is a [XMMContentList](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMContentList.html) object.
 
 #### Example 
 
 ```objective-c
 //make your call
 [[XMMEnduserApi sharedInstance] contentListWithPageSize:5 withLanguage:[XMMEnduserApi sharedInstance].systemLanguage withCursor:@"null" withTags:@[@"artists"]
-                                               completion:^(XMMResponseContentList *result){
+                                               completion:^(XMMContentList *result){
                                                  NSLog(@"finishedGetContentList full: %@", result.description);
                                                } error:^(XMMError *error) {
                                                  NSLog(@"GetContentList Error: %@", error.message);
@@ -156,14 +156,14 @@ The response is a [XMMResponseContentList](http://xamoom.github.io/xamoom-ios-sd
 
 #### Response
 
-The response is a [XMMResponseClosestSpot](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMResponseClosestSpot.html) object.
+The response is a [XMMClosestSpot](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMClosestSpot.html) object.
 
 #### Example 
 
 ```objective-c
 //make your call
 [[XMMEnduserApi sharedInstance] closestSpotsWithLat:46.615 withLon:14.263 withRadius:1000 withLimit:100 withLanguage:[XMMEnduserApi sharedInstance].systemLanguage
-                                           completion:^(XMMResponseClosestSpot *result){
+                                           completion:^(XMMClosestSpot *result){
                                              NSLog(@"finishedLoadClosestSpots: %@", result.description);
                                            } error:^(XMMError *error) {
                                              NSLog(@"LoadClosestSpots Error: %@", error.message);
