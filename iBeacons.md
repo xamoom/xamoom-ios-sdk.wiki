@@ -1,9 +1,14 @@
 # iBeacons with xamoom
 
+Beacon UUID: `de2b94ae-ed98-11e4-3432-78616d6f6f6d`
+
+To use iBeacons with xamoom you must have: our beacon UUID & your system only major id.
+
+Monitoring & Ranging iBeacons like in the [Apple Programming Guide for Location & Maps](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/RegionMonitoring/RegionMonitoring.html#//apple_ref/doc/uid/TP40009497-CH9-SW1).
 
 ## Setup
 
-1.) Create a `CLBeaconRegion` and a `CLLLocationManager`.
+1.) Create a `CLBeaconRegion` and a `CLLocationManager`.
 
 ```objective-c
 //create UUID with xamooms Beacon UUID
