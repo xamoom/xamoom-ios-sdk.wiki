@@ -33,7 +33,7 @@ Then set your API Key
 ## Make your first call
 
 ```objective-c
-[[XMMEnduserApi sharedInstance] contentWithContentId:kContentId includeStyle:NO includeMenu:NO withLanguage:@"" full:NO completion:^(XMMResponseGetById *result) {
+[[XMMEnduserApi sharedInstance] contentWithContentId:kContentId includeStyle:NO includeMenu:NO withLanguage:@"" full:NO preview:NO completion:^(XMMResponseGetById *result) {
     NSLog(@"Success: %@", result);
   } error:^(XMMError *error) {
     NSLog(@"Error: %@", error.message);
