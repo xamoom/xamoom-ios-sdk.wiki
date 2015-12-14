@@ -1,4 +1,4 @@
-### [contentWithContentId: includeStyle: includeMenu: withLanguage: full: completion: error:](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMEnduserApi.html#//api/name/contentWithContentId:includeStyle:includeMenu:withLanguage:full:completion:error:)
+### [contentWithContentId: includeStyle: includeMenu: withLanguage: full: completion: error:](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMEnduserApi.html#//api/name/contentWithContentId:includeStyle:includeMenu:withLanguage:full:preview:completion:error:)
 
 #### Parameters
 | parameter | description |
