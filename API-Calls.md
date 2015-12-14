@@ -85,7 +85,7 @@ The response is a [XMMContentByLocation](http://xamoom.github.io/xamoom-ios-sdk/
    ];
 ```
 
-### [spotMapWithMapTags: withLanguage: completion: error:](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMEnduserApi.html#//api/name/spotMapWithMapTags:withLanguage:completion:error:)
+### [spotMapWithMapTags: withLanguage: completion: error:](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMEnduserApi.html#//api/name/spotMapWithMapTags:withLanguage:includeContent:completion:error:)
 
 #### Parameters
 | parameter | description |
