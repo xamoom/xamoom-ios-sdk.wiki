@@ -57,17 +57,4 @@ if ([self.locationManager respondsToSelector:@selector(requestAlwaysAuthorizatio
 
 ## Get content from iBeacons
 
-Use the [contentWithLocationIdentifier:majorId:includeStyle:includeMenu:withLanguage:completion:error:](http://xamoom.github.io/xamoom-ios-sdk/docs/html/Classes/XMMEnduserApi.html#//api/name/contentWithLocationIdentifier:majorId:includeStyle:includeMenu:withLanguage:completion:error:) to get the content:
-
-```objective-c
-[[XMMEnduserApi sharedInstance] contentWithLocationIdentifier:minor
-                                                        majorId:major
-                                                   includeStyle:NO
-                                                    includeMenu:NO
-                                                   withLanguage:nil
-    completion:^(XMMContentByLocationIdentifier *result) {
-      NSLog(@"Success: %@", result);
-  } error:^(XMMError *error) {
-      NSLog(@"Error");
-  }];
-```
+Use [contentWithBeaconMajor:minor:completion:](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Classes/XMMEnduserApi.html#//api/name/contentWithBeaconMajor:minor:completion:)
