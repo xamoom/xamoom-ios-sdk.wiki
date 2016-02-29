@@ -8,9 +8,9 @@ Open the Podfile and change the ios version to 8.0
 
 ```platform :ios, '8.0'```
 
-Add xamoom-ios-sdk in your Podfile
+Add XamoomSDK in your Podfile
 
-```pod 'xamoom-ios-sdk', '~> 1.4.0'```
+```pod 'XamoomSDK', '~> 2.0.0'```
 
 Install pod 
 
@@ -20,23 +20,27 @@ Open the new project.
 
 ## Set your API key
 
-First import the xamoom-ios-sdk
+First import the XamoomSDK
 ```objective-c
-#import <xamoom-ios-sdk/XMMEnduserApi.h>
+#import <XamoomSDK/XamoomSDK.h>
 ```
 
-Then set your API Key
+Initialize api
 ```objective-c
-[[XMMEnduserApi sharedInstance] setApiKey:kApiKey];
+XMMEnduserApi *api = [[XMMEnduserApi alloc] initWithApiKey:@"your-api-key"];
 ```
 
 ## Make your first call
 
 ```objective-c
-[[XMMEnduserApi sharedInstance] contentWithContentId:kContentId includeStyle:NO includeMenu:NO withLanguage:@"" full:NO preview:NO completion:^(XMMResponseGetById *result) {
-    NSLog(@"Success: %@", result);
-  } error:^(XMMError *error) {
-    NSLog(@"Error: %@", error.message);
+//make your call
+[self.api contentWithID:contentID completion:^(XMMContent *content, NSError *error) {
+    if (error) {
+      NSLog(@"Error: %@", error);
+      return;
+    }
+
+    NSLog(@"ContentWithID: %@", content.title);
   }];
 ```
 
@@ -48,35 +52,27 @@ The fastest way to display content from the xamoom system is the XMMContentBlock
 
 Import XMMContentBlocks.h
 
-```objective-c
-#import <xamoom-ios-sdk/XMMContentBlocks.h>
-```
-
 Setup the XMMContentBlocks 
 ```objective-c
 //setup XMMContentBlocks
-self.contentBlocks = [[XMMContentBlocks alloc] initWithTableView:self.tableView
-                                                          language:[XMMEnduserApi sharedInstance].systemLanguage];
-
+XMMContentBlocks *contentBlocks = [[XMMContentBlocks alloc] initWithTableView:self.tableView api:self.api];
 self.contentBlocks.delegate = self;
-self.tableView.delegate = self.contentBlocks;
-self.tableView.dataSource = self.contentBlocks;
 ```
 
 Adopt the XMMContentBlocksDelegate
 
 ```objective-c
-@interface ViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, XMMContentBlocksDelegate>
+@interface ViewController : UIViewController <XMMContentBlocksDelegate>
 ```
 
 Implement the XMMContentBlocksDelegate method
 ```objective-c
-- (void)didClickContentBlock:(NSString *)contentId {
+- (void)didClickContentBlock:(NSString *)contentID {
   //open new ViewController with contentId
 }
 ```
 
-Call notification when view gets closed:
+Call notification when view gets closed (or some sounds wont stop):
 
 ```objective-c
 - (void)viewWillDisappear:(BOOL)animated {
@@ -87,15 +83,15 @@ Call notification when view gets closed:
 ### Display your results
 
 ```objective-c
-self.contentBlocks.content = result.content;
+[contentBlocks displayContent: content];
 ```
 
 ### Settings
 
-You can change the linkColor of XMMContentBlocks:
+You can change the [Style](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Classes/XMMStyle.html):
 
 ```objective-c
-self.contentBlocks.linkColor = [UIColor greenColor];
+contentBlocks.style = self.style;
 ```
 
 Normally we hide Windows und Playstore app links. Display them:
@@ -108,5 +104,5 @@ self.contentBlocks.showAllStoreLinks = true;
 Update the fontsize with `updateFontSizeTo:`.
 
 ```objective-c
-[self.contentBlocks updateFontSizeTo:BigFontSize];
+[contentBlocks updateFontSizeTo:BigFontSize];
 ```
