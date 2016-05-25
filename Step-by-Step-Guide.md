@@ -72,11 +72,11 @@ Implement the XMMContentBlocksDelegate method
 }
 ```
 
-Call notification when view gets closed (or some sounds wont stop):
+Call notification when view gets closed call:
 
 ```objective-c
 - (void)viewWillDisappear:(BOOL)animated {
-  [[NSNotificationCenter defaultCenter] postNotificationName:@"pauseAllSounds" object:self];
+  [contentBlocks viewWillDisappear];
 }
 ```
 
@@ -88,8 +88,9 @@ Call notification when view gets closed (or some sounds wont stop):
 
 or show the content without the title, excerpt and content-image:
 ```objective-c
-[self.blocks displayContent:content addHeader:NO];
+[contentBlocks displayContent:content addHeader:NO];
 ```
+
 ### Settings
 
 You can change the [Style](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Classes/XMMStyle.html):
