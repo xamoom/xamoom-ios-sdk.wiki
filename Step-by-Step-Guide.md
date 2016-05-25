@@ -10,7 +10,7 @@ Open the Podfile and change the ios version to 8.0
 
 Add XamoomSDK in your Podfile
 
-```pod 'XamoomSDK', '~> 2.0.3'```
+```pod 'XamoomSDK', '~> 2.0.4'```
 
 Install pod 
 
@@ -86,6 +86,10 @@ Call notification when view gets closed (or some sounds wont stop):
 [contentBlocks displayContent: content];
 ```
 
+or show the content without the title, excerpt and content-image:
+```objective-c
+[self.blocks displayContent:content addHeader:NO];
+```
 ### Settings
 
 You can change the [Style](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Classes/XMMStyle.html):
