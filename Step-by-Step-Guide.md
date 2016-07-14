@@ -10,7 +10,7 @@ Open the Podfile and change the ios version to 8.0
 
 Add XamoomSDK in your Podfile
 
-```pod 'XamoomSDK', '~> 2.0.4'```
+```pod 'XamoomSDK', '~> 2.1.0'```
 
 Install pod 
 
@@ -99,7 +99,7 @@ You can change the [Style](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Cla
 contentBlocks.style = self.style;
 ```
 
-Normally we hide Windows und Playstore app links. Display them:
+Normally we hide Windows and Playstore app links. Display them:
 ```objective-c
 self.contentBlocks.showAllStoreLinks = true;
 ```
