@@ -72,7 +72,15 @@ Implement the XMMContentBlocksDelegate method
 }
 ```
 
-Call notification when view gets closed call:
+Call contentBlocks when view gets opened:
+
+```objective-c
+- (void)viewWillDisappear:(BOOL)animated {
+  [contentBlocks viewWillAppear];
+}
+```
+
+Call contentBlocks when view gets closed:
 
 ```objective-c
 - (void)viewWillDisappear:(BOOL)animated {
