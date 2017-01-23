@@ -12,7 +12,8 @@ Create Objective-C class and inherit from `UITableViewCell`.
 - (void)configureForCell:(XMMContentBlock *)block 
                tableView:(UITableView *)tableView 
                indexPath:(NSIndexPath *)indexPath 
-                   style:(XMMStyle *)style;
+                   style:(XMMStyle *)style 
+                 offline:(BOOL)offline;
 
 @end
 
