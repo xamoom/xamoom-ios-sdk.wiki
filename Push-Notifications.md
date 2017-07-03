@@ -1,0 +1,54 @@
+#### Setup Push
+
+1. Follow this [tutorial](https://medium.com/@ankushaggarwal/generate-apns-certificate-for-ios-push-notifications-85e4a917d522) for creating the APNs certificate and keys
+2. Send us the freshly created \*.cert and the \*.p12 file
+
+#### Setup notifications
+
+1. In your `info.plist` add our provided APPID.
+
+  * Key: Pushwoosh_APPID
+  * Value (String): 8AF88-DDD2D
+
+2. Add a new property to your `AppDelegate.m`
+
+  ```objective-c
+  @property (strong, nonatomic) XMMPushManager *pushManager;
+  ```
+
+3. Initialize the pushManager & set the delegate
+
+  ```objective-c
+  self.pushManager = [[XMMPushManager alloc] init];
+  self.pushManager.delegate = self;  
+  ```
+
+4. Add the required notification method calls
+
+  ```objective-c
+  - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+    [self.pushManager handlePushRegistration:deviceToken];
+  }
+
+  - (void)application:(UIApplication *)application didFailToRegisterForRemoteNotificationsWithError:(NSError *)error {
+    [self.pushManager handlePushRegistrationFailure:error];
+  }
+
+  - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo
+  fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+    [self.pushManager handlePushReceived:userInfo];
+    completionHandler(UIBackgroundFetchResultNoData);
+  }
+  ```
+
+  5. Implement the delegate method, if you want to open a specific ViewController when the user clicks the notification
+  (Default is just opening the app)
+
+  ```objective-c
+  // will get called when the user clicks on the notification
+  - (void)didClickPushNotification:(NSString *)contentId {
+    NSLog(@"Did click notification: %@", contentId);
+
+    // open here your preferred ViewController etc
+  }
+  ```
