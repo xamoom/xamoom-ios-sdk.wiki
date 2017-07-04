@@ -1,7 +1,7 @@
 #### Setup Push
 
 1. Follow this [tutorial](https://medium.com/@ankushaggarwal/generate-apns-certificate-for-ios-push-notifications-85e4a917d522) for creating the APNs certificate and keys
-2. Send us the freshly created \*.cert and the \*.p12 file
+2. Send us the freshly created \*.cert and the \*.p12 file and password if you set one
 
 #### Setup notifications
 
