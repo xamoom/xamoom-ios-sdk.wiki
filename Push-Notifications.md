@@ -8,7 +8,7 @@
 1. In your `info.plist` add our provided APPID.
 
   * Key: Pushwoosh_APPID
-  * Value (String): 8AF88-DDD2D
+  * Value (String): `key we provide for you`
 
 2. Add a new property to your `AppDelegate.m`
 
