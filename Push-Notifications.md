@@ -41,7 +41,7 @@
   }
   ```
 
-  5. Implement the delegate method, if you want to open a specific ViewController when the user clicks the notification
+  5. Implement the delegate `XMMPushNotificationDelegate` method, if you want to open a specific ViewController when the user clicks the notification
   (Default is just opening the app)
 
   ```objective-c
