@@ -16,14 +16,16 @@
   @property (strong, nonatomic) XMMPushManager *pushManager;
   ```
 
-3. Initialize the pushManager & set the delegate
+3. Add to your Target the Capability `Background Modes - Remote Notifications`
+
+4. Initialize the pushManager & set the delegate
 
   ```objective-c
   self.pushManager = [[XMMPushManager alloc] init];
   self.pushManager.delegate = self;  
   ```
 
-4. Add the required notification method calls
+5. Add the required notification method calls
 
   ```objective-c
   - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
@@ -41,7 +43,7 @@
   }
   ```
 
-  5. Implement the delegate `XMMPushNotificationDelegate` method, if you want to open a specific ViewController when the user clicks the notification
+  6. Implement the delegate `XMMPushNotificationDelegate` method, if you want to open a specific ViewController when the user clicks the notification
   (Default is just opening the app)
 
   ```objective-c
