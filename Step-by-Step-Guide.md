@@ -119,3 +119,8 @@ Update the fontsize with `updateFontSizeTo:`.
 ```objective-c
 [contentBlocks updateFontSizeTo:BigFontSize];
 ```
+
+### Saving images
+
+Images displayed by the XMMContentBlocks can be saved to the users camera roll.
+To enable this feature add the `NSPhotoLibraryAddUsageDescription` to your `info.plist`.
