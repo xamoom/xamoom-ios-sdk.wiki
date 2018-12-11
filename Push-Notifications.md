@@ -1,21 +1,6 @@
-### Installation
-
-Add to your Podfile:
-
-```ruby
-pod 'XamoomSDK/Push'
-````
-
-If you are using the ```use_frameworks!``` option in Cocoapods then instead use:
-```ruby
-pod 'XamoomSDK/PushWorkaround'
-```
-And copy the XMMPushManager files ([XMMPushManager.h](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMPushManager.h),[XMMPushManager.m](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMPushManager.m)) directly into your app. (Static library [CocoaPods Issue](https://github.com/CocoaPods/CocoaPods/issues/2926))
-
-#### Setup Push
-
-1. Follow this [tutorial](https://medium.com/@ankushaggarwal/generate-apns-certificate-for-ios-push-notifications-85e4a917d522) for creating the APNs certificate and keys
-2. Send us the freshly created \*.cert and the \*.p12 file and password if you set one
+#### Xamoom Push
+Xamoom uses two different kind of Push Services. The first way is the standard way, with the NotificationCenter.
+ 
 
 #### Setup notifications
 
