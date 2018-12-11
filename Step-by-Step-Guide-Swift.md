@@ -86,12 +86,12 @@ override func viewWillDisappear(_ animated: Bool) {
 
 ### Display your results
 ```swift
-self.contentBlocks?.display(self.content)
+self.contentBlocks.display(self.content)
 ```
 
 or show the content without the title, excerpt and content-image:
 ```swift
-self.contentBlocks?.display(self.content, addHeader: false)
+self.contentBlocks.display(self.content, addHeader: false)
 ```
 
 ### Settings
