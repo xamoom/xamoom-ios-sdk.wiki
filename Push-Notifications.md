@@ -1,8 +1,10 @@
-#### Xamoom Push
+#### Push Notification
 Xamoom uses two different kind of Push Services. 
 * The first way is the standard way, with the NotificationCenter. This kind of Notification handling is used for showing iBeacon Notifications when didEnterRegion is called. Check our [iBeacon guide](https://github.com/xamoom/xamoom-ios-sdk/wiki/iBeacons) for more informations. 
 * The second way is recommended if you want to implement GeoPush. For this implementation multiple steps are required.
-1. check out the [Firebase Cloud Messaging implementation guide](https://firebase.google.com/docs/cloud-messaging/ios/client).
+
+#### Geo Push - Device registration
+1. Check out the [Firebase Cloud Messaging implementation guide](https://firebase.google.com/docs/cloud-messaging/ios/client).
 2. Register your app for Push Notifications at developer apple console.
 3. In AppDelegate's didRegisterForRemoteNotificationsWithDeviceToken function, save the FCM token in XMMSimpleStorage.
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken:   Data) {
