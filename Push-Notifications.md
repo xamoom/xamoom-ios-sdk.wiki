@@ -7,6 +7,7 @@ Xamoom uses two different kind of Push Services.
 1. Check out the [Firebase Cloud Messaging implementation guide](https://firebase.google.com/docs/cloud-messaging/ios/client).
 2. Register your app for Push Notifications at [Apples developer console](https://developer.apple.com).
 3. In AppDelegate's didRegisterForRemoteNotificationsWithDeviceToken function, save the FCM token in XMMSimpleStorage.
+```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken:   Data) {
     InstanceID.instanceID().instanceID { (result, error) in
       if let result = result {
@@ -19,6 +20,7 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
       }
     }
   }
+´´´
 4. Finally implement a location helper class. This class should handle the didUpdateLocations function of CLLocationManagerDelegate. In this function you must store the location to XMMSimpleStorage. Like this:
 func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     if let location = locations.first {
