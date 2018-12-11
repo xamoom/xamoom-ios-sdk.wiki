@@ -4,9 +4,9 @@ Open a terminal, navigate to your project and type:
 
 ```pod init```
 
-Open the Podfile and change the ios version to 8.0
+Open the Podfile and change the ios version to 9.0
 
-```platform :ios, '8.0'```
+```platform :ios, '9.0'```
 
 Add XamoomSDK in your Podfile
 
