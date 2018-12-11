@@ -72,7 +72,7 @@ Call contentBlocks when view gets opened:
 
 ```swift
 override func viewWillAppear(_ animated: Bool) {  
-contentBlocks.viewWillAppear()
+   contentBlocks.viewWillAppear()
 }
 ```
 
