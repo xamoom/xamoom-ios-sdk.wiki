@@ -10,7 +10,7 @@ Open the Podfile and change the ios version to 9.0
 
 Add XamoomSDK in your Podfile
 
-```pod 'XamoomSDK', '~> 3.10.6''```
+```pod 'XamoomSDK', '~> 3.10.5''```
 
 Install pod 
 
