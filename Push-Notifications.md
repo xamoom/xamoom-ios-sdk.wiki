@@ -20,8 +20,9 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
       }
     }
   }
-´´´
+```
 4. Finally implement a location helper class. This class should handle the didUpdateLocations function of CLLocationManagerDelegate. In this function you must store the location to XMMSimpleStorage. Like this:
+```swift
 func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     if let location = locations.first {
       let storage = XMMSimpleStorage()
@@ -32,5 +33,5 @@ func locationManager(_ manager: CLLocationManager, didUpdateLocations locations:
       XMMEnduserApi("your-api-key").pushDevice()
     }
   }
-
+```
 **Note:** Every Time the FCM token is refreshing or the user changes the location (for your given distance), you should call XMMEnduserApi("your-api-key").pushDevice(). This function pushes the user location and the current FCM token and registers the device for receiving Geo Push Notifications from the CMS-System.
