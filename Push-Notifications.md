@@ -5,7 +5,7 @@ Xamoom uses two different kind of Push Services.
 
 #### Geo Push - Device registration
 1. Check out the [Firebase Cloud Messaging implementation guide](https://firebase.google.com/docs/cloud-messaging/ios/client).
-2. Register your app for Push Notifications at developer apple console.
+2. Register your app for Push Notifications at [Apples developer console](https://developer.apple.com).
 3. In AppDelegate's didRegisterForRemoteNotificationsWithDeviceToken function, save the FCM token in XMMSimpleStorage.
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken:   Data) {
     InstanceID.instanceID().instanceID { (result, error) in
