@@ -27,7 +27,7 @@ import XamoomSDK
 
 Initialize api
 ```swift
-let api: XMMEnduserApi = XMMEnduserApi(apiKey: Globals.apikey)
+let api: XMMEnduserApi = XMMEnduserApi("your-api-key")
 ```
 
 ## Make your first call
@@ -52,38 +52,35 @@ The fastest way to display content from the xamoom system is the XMMContentBlock
 Import XMMContentBlocks.h
 
 Setup the XMMContentBlocks 
-```objective-c
+```swift
 //setup XMMContentBlocks
-XMMContentBlocks *contentBlocks = [[XMMContentBlocks alloc] initWithTableView:self.tableView api:self.api];
-self.contentBlocks.delegate = self;
+let contentBlocks = XMMContentBlocks(tableView: tableView,
+                                     api: self.api)
+contentBlocks.delegate = self
 ```
 
-Adopt the XMMContentBlocksDelegate
-
-```objective-c
-@interface ViewController : UIViewController <XMMContentBlocksDelegate>
-```
-
-Implement the XMMContentBlocksDelegate method
-```objective-c
-- (void)didClickContentBlock:(NSString *)contentID {
-  //open new ViewController with contentId
+Implement the XMMContentBlocksDelegate extension
+```swift
+extension ViewController : XMMContentBlocksDelegate {
+  func didClickContentBlock(_ contentID: String!) {
+    // Push View Controller
+  }
 }
 ```
 
 Call contentBlocks when view gets opened:
 
-```objective-c
-- (void)viewWillDisappear:(BOOL)animated {
-  [contentBlocks viewWillAppear];
+```swift
+override func viewWillAppear(_ animated: Bool) {  
+contentBlocks.viewWillAppear()
 }
 ```
 
 Call contentBlocks when view gets closed:
 
-```objective-c
-- (void)viewWillDisappear:(BOOL)animated {
-  [contentBlocks viewWillDisappear];
+```swift
+override func viewWillDisappear(_ animated: Bool) {
+   contentBlocks.viewWillDisappear()
 }
 ```
 
@@ -94,20 +91,20 @@ Call contentBlocks when view gets closed:
 ```
 
 or show the content without the title, excerpt and content-image:
-```objective-c
-[contentBlocks displayContent:content addHeader:NO];
+```swift
+self.contentBlocks?.display(self.content, addHeader: false)
 ```
 
 ### Settings
 
 You can change the [Style](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Classes/XMMStyle.html):
 
-```objective-c
+```swift
 contentBlocks.style = self.style;
 ```
 
 Normally we hide Windows and Playstore app links. Display them:
-```objective-c
+```swift
 self.contentBlocks.showAllStoreLinks = true;
 ```
 
@@ -115,8 +112,8 @@ self.contentBlocks.showAllStoreLinks = true;
 
 Update the fontsize with `updateFontSizeTo:`.
 
-```objective-c
-[contentBlocks updateFontSizeTo:BigFontSize];
+```swift
+self.contentBlocks.updateFontSize(to: .BigFontSize) //.BigFontSize, .BiggerFontSize, .NormalFontSize
 ```
 
 ### Saving images
