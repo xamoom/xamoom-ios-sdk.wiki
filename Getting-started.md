@@ -4,7 +4,7 @@ If you've successfully set up CocoaPods, then you're ready to use the xamoom iOS
 
 * xamoom iOS SDK [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation)
 
-# Installation
+## Installation
 
 ```swift
 pod 'XamoomSDK', '~> 3.10.5'
@@ -12,7 +12,7 @@ pod 'XamoomSDK', '~> 3.10.5'
 
 After successfully installing the xamoom SDK, you are now ready to use xamoom in your app.
 
-# Usage
+## Usage
 
 To place a call against the backend, you use the XMMEnduserApi class. In this class, all API calls which run against the backend are defined, no matter if you want to load contents, spots or markers.
 To load data from your system you need to create an XMMEnduserApi object with your system's API KEY. 
@@ -45,5 +45,5 @@ Here we are loading ten contents with the given tag name "Example-Usage". The re
 
 **Note:** You can also load contents by id, but **never** use a hard coded contentId, because this id could be changed and so you are not able to load the specific content anymore. **Always** load a list of contents by tag and then load the contents per loaded id.
 
-# Next steps
+## Next steps
 * Display a content
