@@ -72,3 +72,7 @@ let controller = ContentViewController(nibName: "ContentViewController", bundle:
 controller.content = content
 navigationController?.pushViewController(controller, animated: true)
 ```
+
+# Related sources
+* [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation)
+* [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
