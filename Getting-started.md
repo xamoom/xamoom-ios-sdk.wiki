@@ -46,6 +46,9 @@ Here we are loading ten contents with the given tag name "Example-Usage". The re
 
 **Note:** You can also load contents by id, but **never** use a hard coded contentId, because this id could be changed and so you are not able to load the specific content anymore. **Always** load a list of contents by tag and then load the contents per loaded id.
 
+# Next steps
+* Display a content
+
 # Related sources
 * [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation)
 * [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
