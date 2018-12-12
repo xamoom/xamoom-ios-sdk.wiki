@@ -104,7 +104,7 @@ self.contentBlocks.showAllStoreLinks = true;
 
 ## Change the fontSize
 
-Update the fontsize with **updateFontSize(to: TextFontSize)
+Update the fontsize with **updateFontSize(to: TextFontSize)**
 
 ```swift
 self.contentBlocks.updateFontSize(to: .BigFontSize) //.BigFontSize, .BiggerFontSize, .NormalFontSize
