@@ -3,7 +3,6 @@ At this page you will learn how to use the iOS xamoom SDK. First of all you have
 If you've successfully set up CocoaPods, then you're ready to use the xamoom iOS SDK, but before you begin, please check a few documentations.
 
 * xamoom iOS SDK [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation)
-* xamoom Sample App “[pingeborg App”](https://github.com/xamoom/xamoom-pingeborg-ios)
 
 # Installation
 
@@ -48,7 +47,3 @@ Here we are loading ten contents with the given tag name "Example-Usage". The re
 
 # Next steps
 * Display a content
-
-# Related sources
-* [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation)
-* [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
