@@ -1,8 +1,6 @@
 At this page you will learn how to use the iOS xamoom SDK. First of all you have to set up CocoaPods. An instruction how to do this can you find [here](https://cocoapods.org/).
 
-If you've successfully set up CocoaPods, then you're ready to use the xamoom iOS SDK, but before you begin, please check a few documentations.
-
-* xamoom iOS SDK [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation)
+If you've successfully set up CocoaPods, then you're ready to use the xamoom iOS SDK, but before you begin, please check the [XMMEnduserApi documentation](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation).
 
 ## Installation
 
