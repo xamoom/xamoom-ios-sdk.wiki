@@ -1,6 +1,4 @@
-At this page you will learn how to use the iOS xamoom SDK. First of all you have to set up CocoaPods. An instruction how to do this can you find [here](https://cocoapods.org/).
-
-If you've successfully set up CocoaPods, then you're ready to use the xamoom iOS SDK, but before you begin, please check the [XMMEnduserApi documentation](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation).
+At this page you will learn how to setup the xamoom SDK and how to make your first call, but before you start, please read the topic [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation).
 
 ## Installation
 
@@ -8,12 +6,10 @@ If you've successfully set up CocoaPods, then you're ready to use the xamoom iOS
 pod 'XamoomSDK', '~> 3.10.5'
 ```
 
-After successfully installing the xamoom SDK, you are now ready to use xamoom in your app.
-
 ## Usage
 
-To place a call against the backend, you use the XMMEnduserApi class. In this class, all API calls which run against the backend are defined, no matter if you want to load contents, spots or markers.
-To load data from your system you need to create an XMMEnduserApi object with your system's API KEY. 
+To get data from our backend you need to use the XMMEnduserApi class. All calls for loading contents, markers or spots are defined in this class and it is very simply to get your first data from the backend.
+You only have to create an instance of the XMMEnduserApi class with your API_KEY. So that's the way how the implementation works:
 
 First, import our SDK in the class where you want to use it.
 
@@ -21,7 +17,7 @@ First, import our SDK in the class where you want to use it.
 import XamoomSDK
 ```
 
-After that, create a XMMEnduserApi object.
+After that, create the XMMEnduserApi instance with your API-KEY.
 
 ```swift
 let api = XMMEnduserApi(apiKey: "API-KEY")
@@ -32,16 +28,16 @@ let api = XMMEnduserApi(apiKey: "API-KEY")
 ```swift
 let pageSize = 10 as Int32
 let api = XMMEnduserApi(apiKey: "API-KEY")
-api.contents(withTags: ["Example-Usage"], pageSize: pageSize, cursor: nil, sort: XMMContentSortOptions.title, completion: { (result, cursor, hasMore, error) in
+api.contents(withTags: ["your-tag"], pageSize: pageSize, cursor: nil, sort: XMMContentSortOptions.title, completion: { (result, cursor, hasMore, error) in
    if let contents = result as? [XMMContent] {
       print("Contents: \(contents)") 
    }      
 })
  ```
 
-Here we are loading ten contents with the given tag name "Example-Usage". The result of this call will be an array of XMMContent objects, ordered ascending by their titles/names.
+With this call we are loading ten contents with the given tag name "your-tag". The result of this call will be a XMMContent array, ordered ascending by their names.
 
-**Note:** You can also load contents by id, but **never** use a hard coded contentId, because this id could be changed and so you are not able to load the specific content anymore. **Always** load a list of contents by tag and then load the contents per loaded id.
+**Note:** You can also load contents with a specific contentId, but **never** set them hard coded, because ID´s could be changed. **Always** load any list of contents first and then make a call for your desired content.
 
 ## Next steps
-* Display a content
+* [Display a content](https://github.com/xamoom/xamoom-ios-sdk/wiki/Display-a-Content)
