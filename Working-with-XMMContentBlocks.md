@@ -1,4 +1,4 @@
-At this page you can find a explanation, how to display a loaded content and how to handle the XMMContentBlocks class.
+At this page you can find a explanation, how to display a loaded content and how to handle the [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h) class.
 
 ## Initialization
 
@@ -8,7 +8,7 @@ First, import our SDK to your UIViewController.
 import XamoomSDK
 ```
 
-XMMContentBlocks needs a UITableView and a XMMEnduserApi in the constructor to get successfully initialized. So implement a UITableView in your .storyboard, .nib or programmatically and initialize the XMMContentBlock object. The best place for the initialization is in **viewDidLoad()**.
+XMMContentBlocks needs a UITableView and a XMMEnduserApi in the constructor to get successfully initialized. So implement a UITableView in your .storyboard, .nib or programmatically and [initialize](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L85) the XMMContentBlock object. The best place for the initialization is in **viewDidLoad()**.
 
 ```swift 
 override func viewDidLoad() {
@@ -45,7 +45,7 @@ Also set the XMMContentBlocks **delegate** to self for handling XMMContentBlock 
 contentBlocks.delegate = self
 ```
 
-Now you just have to implement the XMMContentBlocksDelegate in your UIViewController.
+Now you just have to implement the [XMMContentBlocksDelegate](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L52) in your UIViewController.
 
 ```swift
 extension ContentViewController : XMMContentBlocksDelegate {
@@ -57,7 +57,7 @@ extension ContentViewController : XMMContentBlocksDelegate {
 
 ## Lifecycle
 
-To show content in the UITableView you have to call **contentBlocks.viewWillAppear()** in the UIViewControllers **viewWillAppear** function.
+To show content in the UITableView you have to call [contentBlocks.viewWillAppear()](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L91) in the UIViewControllers **viewWillAppear** function.
 After calling this line, XMMContentBlocks is able to show any content.
 
 ```swift
@@ -66,7 +66,7 @@ override func viewWillAppear(_ animated: Bool) {
 }
 ```
 
-When the UIViewController calls the **viewWillDisappear** function, also call ** contentBlocks?.viewWillDisappear()**. This will ensure that all observers will be removed and every played sound will be stoped.
+When the UIViewController calls the **viewWillDisappear** function, also call [contentBlocks.viewWillDisappear()](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L97). This will ensure that all observers will be removed and every played sound will be stoped.
 
 ```swift
 override func viewWillDisappear(_ animated: Bool) {
@@ -74,8 +74,47 @@ override func viewWillDisappear(_ animated: Bool) {
 }
 ```
 
-## Next Step
-* [Display content with XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Display-content-with-XMMContentBlocks)
+## Display content with XMMContentBlocks
+
+There are two way to display the a content. With or without a header. 
+If you want to show content with the header, just call the [displayContent(content)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104) function of XMMContentBlocks.
+
+```swift
+self.contentBlocks.display(self.content)
+```
+
+To display a content without the header you have to call the [display(content, addHeader)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104)  function
+
+```swift
+self.contentBlocks.display(self.content, addHeader: false)
+```
+
+When you are not displaying the header, the contents **title** and **contentsDescription** will not be shown on the top of the UIViewController.
+
+## Custom Style
+
+You are also be able to change the [XMMStyle](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMStyle.h) by calling the **style** function of XMMContentBlocks.
+```swift
+contentBlocks.style = self.style;
+```
+                           
+## Enable Playstore links
+                           
+Per default we hide Windows and Playstore app links. To display them just set **showAllStoreLinks** to true
+                           
+```swift
+self.contentBlocks.showAllStoreLinks = true;
+```
+                           
+## Change the fontSize
+
+Per default we set the font size to **.NormalFontSize** in all of our UI components. If you want to override call **updateFontSize()** and choose between three different [font sizes](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L37).
+
+Update the font size with **updateFontSize(to: TextFontSize)**
+```swift
+self.contentBlocks.updateFontSize(to: .BigFontSize) //.BigFontSize, .BiggerFontSize, .NormalFontSize
+```
+
 ## Related sources
 * [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation)
 * [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
