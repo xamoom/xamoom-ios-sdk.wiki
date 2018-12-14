@@ -5,10 +5,10 @@ xamoom-ios-sdk is a framework for the xamoom-cloud api. So you can write your ow
 ## What is xamoom?
 xamoom connects physical places and real life objects with content items. This means xamoom is basically a location based service platform, but it does not only use your location to identify what to do. So, let's call it a context based service platform. [read more](https://github.com/xamoom/xamoom.github.io/wiki)
 
-# Getting Started
+# Implementation
 - [API Calls](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls)
 - [API Documentation](http://xamoom.github.io/xamoom-ios-sdk/docs/html/index.html)
-- [Step by Step Guide](https://github.com/xamoom/xamoom-ios-sdk/wiki/Step-by-Step-Guide)
+- [Getting Started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started)
 
 # App Showcase
 - [pingeb.org App for iOS](https://github.com/xamoom/xamoom-pingeborg-ios)
