@@ -40,4 +40,4 @@ With this call we are loading ten contents with the given tag name "your-tag". T
 **Note:** You can also load contents with a specific contentId, but **never** set them hard coded, because ID´s could be changed. **Always** load any list of contents first and then make a call for your desired content.
 
 ## Next steps
-* [Display a content](https://github.com/xamoom/xamoom-ios-sdk/wiki/Display-a-Content)
+* [Working with XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
