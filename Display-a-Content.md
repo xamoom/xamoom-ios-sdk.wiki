@@ -1,113 +1,77 @@
-Displaying a XMMContent is very easy. You have to create a UIViewController, which must have a UITableView.
-After creating a ViewController and adding a UITableView via Storyboard or programmatically, you should add the XMMContentBlock related functionalities. 
+At this page you can find a explanation, how to display a loaded content and how to handle the XMMContentBlocks class.
+
+## Initialization
+
+First, import our SDK to your UIViewController.
 
 ```swift 
-import UIKit
 import XamoomSDK
+```
 
-class ContentViewController: UIViewController {
-   @IBOutlet weak var tableView: UITableView!
+XMMContentBlocks needs a UITableView and a XMMEnduserApi in the constructor to get successfully initialized. So implement a UITableView in your .storyboard, .nib or programmatically and initialize the XMMContentBlock object. The best place for the initialization is in **viewDidLoad()**.
 
-   var content: XMMContent?
-   var contentBlocks: XMMContentBlocks?
-   var api: XMMEnduserApi?
-
-   override func viewDidLoad() {
+```swift 
+override func viewDidLoad() {
       super.viewDidLoad()
-      
       let api = XMMEnduserApi(apiKey: "API-KEY")
       contentBlocks = XMMContentBlocks(tableView: tableView,
                                        api: api)
-      contentBlocks?.delegate = self
-      tableView.delegate = self
-      tableView.dataSource = contentBlocks
-   }
-
-   override func viewWillAppear(_ animated: Bool) {
-      contentBlocks?.viewWillAppear()
-      if let contentId = self.content?.id {
-         loadContent(contentId: id as! String) 
-      }
-   }
-
-   override func viewWillDisappear(_ animated: Bool) {
-      contentBlocks?.viewWillDisappear()
-   }
-
-   private func loadContent(contentId: String) {
-      let options = XMMContentOptions(rawValue: 0) //rawValue 0 means no options
-      let reason: XMMContentReason = .unknown 
-      api?.content(withID: contentId, options: options, reason: reason) { (content, error) in
-         if let error = error {
-            print("Error: \(error)")
-         }
-         if let content = content {
-            self.contentBlocks?.display(self.content)
-         }
-      }
-   }
 }
+```
 
-extension ContentViewController : XMMContentBlocksDelegate {
-  func didClickContentBlock(_ contentID: String!) {
-    // handles contentBlock click action, if contentBlock type is 6 (Type = ContentBlock).
-  }
-}
+## XMMContentBlocks and UITableView
 
+With the XMMContentBlocks class you do not need to worry how your tableView gets handled anymore. With setting the tableViews **datasource** to contentBlocks **dataSource**, the XMMContentBlocks class will handle all **dataSource** functions automatically for you.
+
+```swift 
+tableView.dataSource = contentBlocks
+```  
+
+For handling the click action of an UITableViewCell, just set the tableView **delegate** to self and implement the **didSelectRow** function of the UITableView. To react to the specific content block click action you have to call **didSelectRowAt** in the UITableView datasource function.
+
+```swift
 extension ContentViewController : UITableViewDelegate {
   func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
     // Extends tableView didSelectRowAtIndexPath function
     // Checks automatically contentBlockType and handles click event for image, video, link, etc.
-    // Only contentBlockType "contentBlock" will be handled by "didClickContentBlock" (XMMContentBlocksDelegate)
-    // Check out XMMContentBlocks "tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath"
     contentBlocks?.tableView(tableView, didSelectRowAt: indexPath)
   }
 }
 ```
 
-To pass a content to ContentViewController, you have to pass the content when pushing the ContentViewController. 
+Also set the XMMContentBlocks **delegate** to self for handling XMMContentBlock **blockType** "6". 
 
 ```swift
-let controller = ContentViewController(nibName: "ContentViewController", bundle: Bundle.main)
-controller.content = content
-navigationController?.pushViewController(controller, animated: true)
+contentBlocks.delegate = self
 ```
 
-## Hide ContentBlock Header
+Now you just have to implement the XMMContentBlocksDelegate in your UIViewController.
 
-If you want to show the content without the title, excerpt and content-image you have to call:
 ```swift
-self.contentBlocks.display(self.content, addHeader: false)
+extension ContentViewController : XMMContentBlocksDelegate {
+  func didClickContentBlock(_ contentID: String!) {
+    // handles contentBlock click action, if contentBlock type is 6 (Type = ContentBlock).
+  }
+}
 ```
 
-instead of:
+## Lifecycle
+
+To show content in the UITableView you have to call **contentBlocks.viewWillAppear()** in the UIViewControllers **viewWillAppear** function.
+After calling this line, XMMContentBlocks is able to show any content.
 
 ```swift
-self.contentBlocks.display(self.content)
+override func viewWillAppear(_ animated: Bool) {
+   contentBlocks?.viewWillAppear()
+}
 ```
 
-## Custom Style
-
-You can change the [Style](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Classes/XMMStyle.html) by calling:
+When the UIViewController calls the **viewWillDisappear** function, also call ** contentBlocks?.viewWillDisappear()**. This will ensure that all observers will be removed and every played sound will be stoped.
 
 ```swift
-contentBlocks.style = self.style;
-```
-
-## Enable Playstore links
-
-Per default we hide Windows and Playstore app links. To display them just set **showAllStoreLinks** to true
-
-```swift
-self.contentBlocks.showAllStoreLinks = true;
-```
-
-## Change the fontSize
-
-Update the fontsize with **updateFontSize(to: TextFontSize)**
-
-```swift
-self.contentBlocks.updateFontSize(to: .BigFontSize) //.BigFontSize, .BiggerFontSize, .NormalFontSize
+override func viewWillDisappear(_ animated: Bool) {
+   contentBlocks?.viewWillDisappear()
+}
 ```
 
 # Related sources
