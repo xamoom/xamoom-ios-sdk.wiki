@@ -1,4 +1,4 @@
-At this page you will learn how to setup the xamoom SDK and how to make your first call, but before you start, please read the topic [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/wiki/XMMEnduserApi-Documentation).
+At this page you will learn how to setup the xamoom SDK and how to make your first call, but before you start, please read the topic [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
 
 ## Installation
 
@@ -35,9 +35,9 @@ api.contents(withTags: ["your-tag"], pageSize: pageSize, cursor: nil, sort: XMMC
 })
  ```
 
-With this call we are loading ten contents with the given tag name "your-tag". The result of this call will be a XMMContent array, ordered ascending by their names.
+With this [call](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L332) we are loading ten contents with the given tag name "your-tag". The result of this call will be a [XMMContent](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h) array, ordered ascending by their names.
 
-**Note:** You can also load contents with a specific contentId, but **never** set them hard coded, because ID´s could be changed. **Always** load any list of contents first and then make a call for your desired content.
+**Note:** You can also load contents with a specific contentId, but **never** set them hard coded, because ID´s could be changed. **Always** load any list of contents first and then make a [call](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L153) for your desired contentId.
 
 ## Next steps
 * [Working with XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
