@@ -8,8 +8,8 @@ Xamoom uses two different kind of Push Services.
 ## Geo Push
 1. Read in the [Firebase Cloud Messaging implementation guide](https://firebase.google.com/docs/cloud-messaging/ios/client).
 2. Also read [APN](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html#//apple_ref/doc/uid/TP40008194-CH8-SW1)
-2. Register your app for Push Notifications at [Apples developer console](https://developer.apple.com).
-3. In AppDelegate's didRegisterForRemoteNotificationsWithDeviceToken function, save the FCM token in XMMSimpleStorage.
+3. Register your app for Push Notifications at [Apples developer console](https://developer.apple.com).
+4. In AppDelegate's didRegisterForRemoteNotificationsWithDeviceToken function, save the FCM token in [XMMSimpleStorage](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMSimpleStorage.m) and call the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken:   Data) {
     InstanceID.instanceID().instanceID { (result, error) in
@@ -24,15 +24,14 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
     }
   }
 ```
-4. Finally implement a location helper class. This class should handle the didUpdateLocations function of CLLocationManagerDelegate. In this function you must store the location to XMMSimpleStorage. Like this:
+5. Finally store the current user location to XMMSimpleStorage and also call [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h). The best place to add this logic is in CLLocationManagerDelegates didUpdateLocations function.
+
 ```swift
 func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     if let location = locations.first {
-      let storage = XMMSimpleStorage()
       let dic = ["lat" : location.coordinate.latitude,
                  "lon" : location.coordinate.longitude]
-      storage.saveLocation(dic)
-      
+      XMMSimpleStorage().saveLocation(dic)
       XMMEnduserApi("your-api-key").pushDevice()
     }
   }
