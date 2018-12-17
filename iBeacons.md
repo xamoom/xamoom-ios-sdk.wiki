@@ -90,3 +90,6 @@ api.content(withBeaconMajor: MAJOR_BEACON, minor: loadedBeacon.minor, completion
    }
 })
 ```
+
+## Next Step
+* [Show Push Notifications for Beacon](https://github.com/xamoom/xamoom-ios-sdk/wiki/Push-Notifications)
