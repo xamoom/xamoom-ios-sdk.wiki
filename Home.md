@@ -1,6 +1,4 @@
-# About
-
-xamoom-ios-sdk is a framework for the xamoom-cloud api. So you can write your own applications for the xamoom-cloud. 
+With this SDK you are able to create your own iOS applications connected to the xamoom-cloud.
 
 ## What is xamoom?
 xamoom connects physical places and real life objects with content items. This means xamoom is basically a location based service platform, but it does not only use your location to identify what to do. So, let's call it a context based service platform. [read more](https://github.com/xamoom/xamoom.github.io/wiki)
