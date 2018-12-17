@@ -37,7 +37,9 @@ api.contents(withTags: ["your-tag"], pageSize: pageSize, cursor: nil, sort: XMMC
 
 With this [call](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L332) we are loading ten contents with the given tag name "your-tag". The result of this call will be a [XMMContent](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h) array, ordered ascending by their names.
 
-**Note:** You can also load contents with a specific contentId, but **never** set them hard coded, because ID´s could be changed. **Always** load any list of contents first and then make a [call](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L153) for your desired contentId.
+## Never hardcode ids!
+
+**This is very important!** Never ever hardcode any Id in your application. Not even the one of your system. Always use your API key to get your system, without id and from there on use the relationships to get objects like Style or Settings. Also never hardcode Content Ids, always query for them by tags or use location identifiers to get content that is connected to a place or object. This will make your life a lot easier and makes your solution a lot more flexible.
 
 ## Next steps
 * [Working with XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
