@@ -4,86 +4,94 @@ There are two different ways to save entities offline. There is the manual appro
 
 ## Manual approach
 
+## Enable Offline Mode
+
+To enable the offline mode just call 
+
+```swift
+api.isOffline = true
+```
+
+When offline mode is enabled you are able to load offline data.
+
 ### Save offline
 
-```objective-c
-// download content
-[self.api contentWithID:@"7cf2c58e6d374ce3888c32eb80be53b5"
-               completion:^(XMMContent *content, NSError *error) {
-                 
-                 // save content offline
-                 id object = [self saveOffline:content];
-  }];
-```
-
-We automatically download files from `XMMContent`, `XMMContentBlock` and `XMMSpot`.
+We automatically download files from [XMMContent], [XMMContentBlock] and [XMMSpot].
 You can save these entities with an callback:
 
-```objective-c
-[content saveOffline:^(NSString *url, NSData *data, NSError *error) {
-    if (error) {
-      return;
-    } 
-  
-    NSLog(@"Downloaded file: %@", url);
-  }];
+```swift
+content.saveOffline({ (url, data, error) in
+   // Your logic here
+})
 ```
+
+To save the content´s data offline call the [saveOffline]() function of the XMMContent class.
 
 ### Get offline data
 
-We expanded the `XMMEnduserApi` to serve offline files when you enable the offline mode.
+When you are enabled the offline mode for XMMEnduserApi you are now able to load the saved content like this
 
-```objective-c
-[self.api contentWithID:@"7cf2c58e6d374ce3888c32eb80be53b5" completion:^(XMMContent *content, NSError *error) {
-    if (error) {
-      return;
-    } 
-    
-    NSLog("Loaded from offline storage: %@", content);
-  }];
+```swift
+api.content(withID: contentId, completion: { (content, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else if let  = content {
+      print("Offline content: \(content)")
+   }
+})
 ```
 
 ### Delete offline data
 
-Delete entities by calling `deleteOfflineCopy`.
+Delete entities by calling [deleteOfflineCopy]().
 
-```objective-c
-    [content deleteOfflineCopy];
+```swift
+content.deleteOfflineCopy()
 ```
 
-## Module approach
+## Offline Spots
 
-Currently there is currently only one module provided by us: `XMMOfflineStorageTagModule`.
+To use Spots offline you can download and store them with the [XMMOfflineStorageTagModule]() class. To download all spots with the tag "offline" add the following lines to your code.
 
-```objective-c
-#import <XamoomSDK/XMMOfflineStorageTagModule.h>
-
-XMMOfflineStorageTagModule *module = [[XMMOfflineStorageTagModule alloc] initWithApi:self.api];
-
-// download all spots with connected contents by tags
-[module downloadAndSaveWithTags:@[@"spot1"] downloadCompletion:^(NSString * _Null_unspecified url, NSData * _Null_unspecified data, NSError * _Null_unspecified error) {
-    NSLog(@"Downloaded file: %@", url);
-  } completion:^(NSArray * _Null_unspecified spots, NSError * _Null_unspecified error) {
-    NSLog(@"Completly downloaded %lu spots", (unsigned long)spots.count);
-  }];
-
-// remove spots with connected contents by tags
-[module deleteSavedDataWithTags:@[@"spot1"]];
+```swift
+let module = XMMOfflineStorageTagModule(api: self.api)
+module.downloadAndSave(withTags: ["offline"], downloadCompletion: { (url, data, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else {
+      print("Data: \(data)")
+      print("URL: \(url)")
+   }
+}, completion: { (spots, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else {
+      print("Spots count: \(spots.count)")
+   }
+})
 ```
 
-# `XMMFileManager`
+You are also able to delete all loaded spots with the [deleteSavedDataWithTags:]() function of XMMOfflineStorageTagModule.
 
-If you want to use offline saved files outside of `XMMContentBlocks` you can do that by using the `XMMFileManager`.
+```swift
+module.deleteSavedData(withTags: ["offline"])
+```
 
-```objective-c
-  // get data
-  NSData *data = [fileManager savedDataFromUrl:url error:&error];
+## XMMFileManager
 
-  // get image
-  UIImage *image = [fileManager savedImageFromUrl:url error:&error];
+If you want to use offline saved files outside of XMMContentBlocks you can do that by using the [XMMOfflineFileManager].
 
-  // get url to the saved file
-  NSString *localUrl = [fileManager urlForSavedData:url];
+```swift
+   let fileManager = XMMOfflineFileManager()
+
+   // Get data for url
+   let data = try? fileManager.savedData(fromUrl: "your_data_url") // Call can throw, optional handling required
+
+   // Get image for url
+   let image = try? fileManager.savedImage(fromUrl: "your_image_url") // Call can throw, optional handling required
+
+   // Get local file url for url 
+   let localUrl = fileManager.url(forSavedData: "your_url")
 ```
 
 # `XMMOfflineDownloadManager`
