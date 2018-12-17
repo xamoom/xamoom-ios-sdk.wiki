@@ -9,7 +9,7 @@ xamoom connects physical places and real life objects with content items. This m
 - [Getting Started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started)
 
 # App Showcase
-- [pingeb.org App for iOS](https://github.com/xamoom/xamoom-pingeborg-ios)
+We developed a simple [Demo App](https://github.com/xamoom/xamoom-demo) for showing the implementation of our SDK.
 
 If you developed an app with our xamoom-ios-sdk, please let us know: [apps@xamoom.com](mailto:apps@xamoom.com)
 
