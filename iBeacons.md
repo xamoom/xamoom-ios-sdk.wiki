@@ -1,60 +1,92 @@
-# iBeacons with xamoom
+On this page you will learn how to work with Beacons and how to combine these with xamoom.
 
-Beacon UUID: `de2b94ae-ed98-11e4-3432-78616d6f6f6d`
+## General Beacon informations
 
-To use iBeacons with xamoom you must have: our beacon UUID & your system only major id.
-
-Monitoring & Ranging iBeacons like in the [Apple Programming Guide for Location & Maps](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/RegionMonitoring/RegionMonitoring.html#//apple_ref/doc/uid/TP40009497-CH9-SW1).
+Before you start implementing Beacons in you app, check that you already have the required Beacon informations.
+The Beacon UUID and your major Beacon ID. You can find your major Beacon ID in your system, just open Markers and select any of your listed markers. Now you can see many informations about the marker and also the major Beacon ID. The Beacon UUID is `de2b94ae-ed98-11e4-3432-78616d6f6f6d`.
 
 ## Setup
 
-1.) Create a `CLBeaconRegion` and a `CLLocationManager`.
+For Monitoring & Ranging iBeacons you need [CLLocationManager](https://developer.apple.com/documentation/corelocation/cllocationmanager), [CLLocation](https://developer.apple.com/documentation/corelocation/cllocation) and [CLBeaconRegion](https://developer.apple.com/documentation/corelocation/clbeaconregion). Also check [Apple Programming Guide for Location & Maps](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/RegionMonitoring/RegionMonitoring.html#//apple_ref/doc/uid/TP40009497-CH9-SW1).
 
-```objective-c
-//create UUID with xamooms Beacon UUID
-NSUUID *uuid = [[NSUUID alloc] initWithUUIDString:@"de2b94ae-ed98-11e4-3432-78616d6f6f6d"];
+## Setup
 
-//create beacon region your major
-self.beaconRegion = [[CLBeaconRegion alloc]
-                       initWithProximityUUID:uuid
-                       major:kMajor
-                       identifier:@"my xamoom system beacons"];
-  
-//init locationmanager
-self.locationManager = [[CLLocationManager alloc] init];
-self.locationManager.delegate = self;
-  
-//request location permission
-if ([self.locationManager respondsToSelector:@selector(requestAlwaysAuthorization)]) {
-  [self.locationManager requestAlwaysAuthorization];
-}
-  
-//start monitoring beacons
-[self.locationManager startMonitoringForRegion:self.beaconRegion];
+First, you have to define CLLocationManager with your own settings.
+
+```swift
+let locationManager = CLLocationManager()
+locationManager.delegate = self
+    
+locationManager.distanceFilter = 600.0
+locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters    
+locationManager.requestAlwaysAuthorization()
 ```
 
-2.) Adopt the `CLLocationManagerDelegate`.
+After that define the CLBeaconRegion.
 
-3.) Implement the `CLLocationManagerDelegate`-Methods.
+```swift 
+let beaconRegion = CLBeaconRegion()
+beaconRegion = CLBeaconRegion(proximityUUID: "BEACON_UUID",
+                                  major: CLBeaconMajorValue(MAJOR_BEACON),
+                                  identifier: "YOUR_BEACON_IDENTIFIER")
+beaconRegion.notifyOnEntry = true     // If true the delegate will be notified via locationManager:didEnterRegion: when the user enters the region.
+beaconRegion.notifyOnExit = true      // If true the delegate will be notified via locationManager:didEnterRegion: when the user enters the region.
+```
 
-```objective-c
-#pragma mark - CLLocagionManagerDelegate
+To get the locationManager work properly, call following functions.
 
-- (void)locationManager:(CLLocationManager *)manager didEnterRegion:(CLRegion *)region {
-  NSLog(@"didEnterRegion");
+```swift
+locationManager.startMonitoring(for: beaconRegion)
+locationManager.startRangingBeacons(in: beaconRegion)
+```
+
+So the locationManager knows which region is the specific one to calculate ranges.
+
+### Implement CLLocationManagerDelegate functions
+
+To handle Beacons when user changes the location or is moving, implement CLLocationManagerDelegate functions.
+
+```swift
+func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+   // Called when CLLocationManager updates user location.
 }
-
-- (void)locationManager:(CLLocationManager *)manager didExitRegion:(CLRegion *)region {
-  NSLog(@"didExitRegion");
+  
+func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
+   print("didEnterRegion")
+   // Called when when the user enters a monitored region
+   locationManager.startRangingBeacons(in: beaconRegion!)
 }
-
-- (void)locationManager:(CLLocationManager *)manager didRangeBeacons:(NSArray<CLBeacon *> *)beacons inRegion:(CLBeaconRegion *)region {
-  if (beacons.count > 0) {
-    NSLog(@"Beacons found");
-  }
+  
+func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
+   print("didExitRegion")
+   // Called when the user exits a monitored region.
+   locationManager.stopRangingBeacons(in: beaconRegion!)
+}
+  
+func locationManager(_ manager: CLLocationManager, didRangeBeacons beacons: [CLBeacon], in region: CLBeaconRegion) {
+   if firstTimeStart {   // If app starts for the first time, check if beacons were found.
+      firstTimeStart = false
+     
+      if beacons.count == 0 {
+         if let beaconRegion = beaconRegion {
+            // If no beacons were found and beaconRegion is not null stop ranging for beacons
+            locationManager.stopRangingBeacons(in: beaconRegion)
+         }
+      }
+   }
 }
 ```
 
 ## Get content from iBeacons
 
-Use [contentWithBeaconMajor:minor:completion:](http://xamoom.github.io/xamoom-ios-sdk/2.0.0/html/Classes/XMMEnduserApi.html#//api/name/contentWithBeaconMajor:minor:completion:)
+If you want to get a content from your ranged beacon call the [contentsWithBeaconMajor:minor:completion:](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L234) function of XMMEnduserApi class.
+
+```swift
+api.content(withBeaconMajor: MAJOR_BEACON, minor: loadedBeacon.minor, completion: {(content, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else if let content = content {
+      print("Content: \(content)")
+   }
+})
+```
