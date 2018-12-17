@@ -77,6 +77,8 @@ func locationManager(_ manager: CLLocationManager, didRangeBeacons beacons: [CLB
 }
 ```
 
+For a more detailed implementation guide, check the [LocationHelper](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Helper/LocationHelper.swift) of our [Demo App](https://github.com/xamoom/xamoom-demo). 
+
 ## Get content from iBeacons
 
 If you want to get a content from your ranged beacon call the [contentsWithBeaconMajor:minor:completion:](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L234) function of XMMEnduserApi class.
