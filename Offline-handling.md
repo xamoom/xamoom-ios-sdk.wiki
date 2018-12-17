@@ -2,11 +2,9 @@ Since version 3.0.0 of the SDK you can also save the data offline. We use CoreDa
 
 There are two different ways to save entities offline. There is the manual approach, where you save the entities manually and have to remember in your project what you saved, so you can delete it again. The other approach is to use a storage module, that will manage the data.
 
-## Manual approach
-
 ## Enable Offline Mode
 
-To enable the offline mode just call 
+To enable the [offline](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L65) mode just call 
 
 ```swift
 api.isOffline = true
@@ -16,7 +14,7 @@ When offline mode is enabled you are able to load offline data.
 
 ### Save offline
 
-We automatically download files from [XMMContent], [XMMContentBlock] and [XMMSpot].
+We automatically download files from [XMMContent](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h), [XMMContentBlock](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContentBlock.h) and [XMMSpot](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMSpot.h).
 You can save these entities with an callback:
 
 ```swift
@@ -25,7 +23,7 @@ content.saveOffline({ (url, data, error) in
 })
 ```
 
-To save the content´s data offline call the [saveOffline]() function of the XMMContent class.
+To save the content´s data offline call the [saveOffline](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h#L80) function of the XMMContent class.
 
 ### Get offline data
 
@@ -43,7 +41,7 @@ api.content(withID: contentId, completion: { (content, error) in
 
 ### Delete offline data
 
-Delete entities by calling [deleteOfflineCopy]().
+Delete entities by calling [deleteOfflineCopy](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.m#L105).
 
 ```swift
 content.deleteOfflineCopy()
@@ -51,7 +49,7 @@ content.deleteOfflineCopy()
 
 ## Offline Spots
 
-To use Spots offline you can download and store them with the [XMMOfflineStorageTagModule]() class. To download all spots with the tag "offline" add the following lines to your code.
+To use Spots offline you can download and store them with the [XMMOfflineStorageTagModule](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOfflineStorageTagModule.h) class. To download all spots with the tag "offline" add the following lines to your code.
 
 ```swift
 let module = XMMOfflineStorageTagModule(api: self.api)
@@ -71,7 +69,7 @@ module.downloadAndSave(withTags: ["offline"], downloadCompletion: { (url, data, 
 })
 ```
 
-You are also able to delete all loaded spots with the [deleteSavedDataWithTags:]() function of XMMOfflineStorageTagModule.
+You are also able to delete all loaded spots with the [deleteSavedDataWithTags:](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOfflineStorageTagModule.h#L56) function of XMMOfflineStorageTagModule.
 
 ```swift
 module.deleteSavedData(withTags: ["offline"])
@@ -79,26 +77,23 @@ module.deleteSavedData(withTags: ["offline"])
 
 ## XMMFileManager
 
-If you want to use offline saved files outside of XMMContentBlocks you can do that by using the [XMMOfflineFileManager].
+If you want to use offline saved files outside of XMMContentBlocks you can do that by using the [XMMOfflineFileManager](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/Storage/XMMOfflineFileManager.h).
 
 ```swift
-   let fileManager = XMMOfflineFileManager()
+let fileManager = XMMOfflineFileManager()
 
-   // Get data for url
-   let data = try? fileManager.savedData(fromUrl: "your_data_url") // Call can throw, optional handling required
+// Get data for url
+let data = try? fileManager.savedData(fromUrl: "your_data_url") // Call can throw, optional handling required
 
-   // Get image for url
-   let image = try? fileManager.savedImage(fromUrl: "your_image_url") // Call can throw, optional handling required
+// Get image for url
+let image = try? fileManager.savedImage(fromUrl: "your_image_url") // Call can throw, optional handling required
 
-   // Get local file url for url 
-   let localUrl = fileManager.url(forSavedData: "your_url")
+// Get local file url for url 
+let localUrl = fileManager.url(forSavedData: "your_url")
 ```
 
-# `XMMOfflineDownloadManager`
+## XMMOfflineDownloadManager
 
-In the `XMMOfflineDownloadManager` you can find the `currentDownloads` to check how many files are to download.
+This is the place were the magic happens. This class starts and [handles the download tasks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/Storage/XMMOfflineDownloadManager.h#L21) whenever [saveFileFromUrl:completion:](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/Storage/XMMOfflineFileManager.h#L34) was called. You do not need to do anything with this class, because everything happens automatically here, expect you set the [startDownloadAutomatically] property to false.
 
-```objective-c
-NSLog(@"Not finished downloades: %lu",
-    (unsigned long)[XMMOfflineDownloadManager sharedInstance].currentDownloads.count);
-```
+If you set startDownloadAutomatically to false you have to manually call [startDownloads](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/Storage/XMMOfflineDownloadManager.h#L24).
