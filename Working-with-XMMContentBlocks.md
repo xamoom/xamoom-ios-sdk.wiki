@@ -121,5 +121,4 @@ self.contentBlocks.updateFontSize(to: .BigFontSize) //.BigFontSize, .BiggerFontS
 ## Related sources
 * [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h)
 * [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h)
-
-For a more detailed implementation guide, read in the [ContentViewController](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Content/ContentViewController.swift) of our [Demo App](https://github.com/xamoom/xamoom-demo).
+* [ContentViewController](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Content/ContentViewController.swift)
