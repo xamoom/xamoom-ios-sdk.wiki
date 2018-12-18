@@ -44,5 +44,5 @@ override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: Inde
 
 ## Related sources
 * [CustomContentBlock6TableViewCell](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Customization/CustomContentBlock6TableViewCell.swift)
-* [CustomContentViewController](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Customization/CustomContentViewController.swift)
 * [CustomContentBlocks](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Customization/CustomContentBlocks.swift)
+* [CustomContentViewController](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Customization/CustomContentViewController.swift)
