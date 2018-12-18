@@ -28,7 +28,7 @@ This delegate will allow you to handle your annotion design and the annotation c
 
 ## Custom MKAnnotation
 
-When you the MKMapView setup, it´s time to add annotations to your mapView. To combine a [XMMSpot](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMSpot.h) with [MKAnnotation](https://developer.apple.com/documentation/mapkit/mkannotation) you will have to create a custom class which inherit from MKAnnotation. In your custom annotation [init function]() you have to set the location with the spots latitude and longitude.
+When you the MKMapView setup, it´s time to add annotations to your mapView. To combine a [XMMSpot](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMSpot.h) with [MKAnnotation](https://developer.apple.com/documentation/mapkit/mkannotation) you will have to create a custom class which inherit from MKAnnotation. In your custom annotation [init function](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Spot/CustomAnnotation.swift#L23) you have to set the location with the spots latitude and longitude.
 
 ```swift
 init(spot: XMMSpot) {
@@ -38,7 +38,7 @@ init(spot: XMMSpot) {
 }
 ``` 
 
-See [CustomAnnotation]() of our [Demo App](https://github.com/xamoom/xamoom-demo) for more details.
+See [CustomAnnotation](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Spot/CustomAnnotation.swift) of our [Demo App](https://github.com/xamoom/xamoom-demo) for more details.
 
 ## Add MKAnnotation to MKMapView
 
@@ -85,3 +85,9 @@ First, check if the the annotation is kind of your custom annotation class. Afte
 ## Annotation selection
 
 To handle click events on your annotation you have to implement **mapView(_ mapView:, didSelect view:)** of the  MKMapViewDelegate. Thats the place where you can define your click action for your annotations.
+
+## Related sources
+* [CustomAnnotation](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Spot/CustomAnnotation.swift)
+* [MapViewController](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Spot/MapViewController.swift)
+* [MKMapView](https://developer.apple.com/documentation/mapkit)
+* [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h)
