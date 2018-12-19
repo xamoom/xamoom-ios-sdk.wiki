@@ -65,12 +65,26 @@ if let error = error {
 
 The SDK also implements calls for loading a list of contents. The result of these calls includes an array of XMMContent, a bool flag "hasMore", a String "cursor" and an Error. All of these fields are also optional and can be null.
 
-### Load contents with tag
+### Contents with tags
 
 One of the most common ways to load contents is with tags. A popular use case is to load and show all contents on the start screen with the tag "start". 
 
 ```swift 
 api.contents(withTags: ["tag"], pageSize: 100, cursor: nil, sort: .init(rawValue: 0), filter: nil, completion: { (contents, hasMore, cursor, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else if let contents = contents {
+      print("Number of contents: \(contents.count)")
+   }
+})
+```
+
+### Contents with name
+
+You can also load contents for a given name, for instance your brand name. So if you have one or more content names contains "brand name" you are using this kind of call.
+
+```swift
+api.contents(withName: "brand name", pageSize: 100, cursor: nil, sort: .init(rawValue: 0), completion: { (contents, hasMore, cursor, error) in
    if let error = error {
       print("Error: \(error)")
    } else if let contents = contents {
