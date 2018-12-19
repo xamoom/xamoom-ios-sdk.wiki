@@ -42,3 +42,17 @@ if let error = error {
    }
 })
 ```
+
+## Content with Beacon
+
+One SDK function is to load a content for a ranged beacon. All you need is your beacon MAJOR_ID and the MINOR_ID of the specific beacon. 
+
+```swift
+api.content(withBeaconMajor: 0, minor: 0, completion: { (content, error) in
+if let error = error {
+      print("Error \(error)")
+   } else if let content = content {
+      print("Content: \(content)")
+   }
+})
+```
