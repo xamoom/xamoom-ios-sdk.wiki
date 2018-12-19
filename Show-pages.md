@@ -1,24 +1,5 @@
 At this page you can find a explanation, how to display a loaded content and how to handle the [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h) class.
 
-## Initialization
-
-First, import our SDK to your UIViewController.
-
-```swift 
-import XamoomSDK
-```
-
-XMMContentBlocks needs a UITableView and a XMMEnduserApi in the constructor to get successfully initialized. So implement a UITableView in your .storyboard, .nib or programmatically and [initialize](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L85) the XMMContentBlock object. The best place for the initialization is in **viewDidLoad()**.
-
-```swift 
-override func viewDidLoad() {
-      super.viewDidLoad()
-      let api = XMMEnduserApi(apiKey: "API-KEY")
-      contentBlocks = XMMContentBlocks(tableView: tableView,
-                                       api: api)
-}
-```
-
 ## XMMContentBlocks and UITableView
 
 With the XMMContentBlocks class you do not need to worry how your tableView gets handled anymore. With setting the tableViews **datasource** to contentBlocks **dataSource**, the XMMContentBlocks class will handle all **dataSource** functions automatically for you.
