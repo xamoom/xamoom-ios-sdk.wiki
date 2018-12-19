@@ -122,4 +122,5 @@ api.contents(from: Date(), to: Date(), relatedSpot: nil, pageSize: 100, cursor: 
 })
 ```
 
-
+## Next Step
+* [Show Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-pages)
