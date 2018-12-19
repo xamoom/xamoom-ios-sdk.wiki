@@ -107,3 +107,19 @@ api.contents(with: userLocation, pageSize: 100, cursor: nil, sort: .init(rawValu
    }
 })
 ```
+
+### Contents within dates
+
+Another way is to load contents in a given date range. For this you set the fromDate and toDate parameter and you will get all contents in this range. You have to set at least one of these dates to make the call work. The fromDate defines the minimum data and the to date the maximum date of the result set. Its also possible to set a specific spotId you want to filter for.
+
+```swift
+api.contents(from: Date(), to: Date(), relatedSpot: nil, pageSize: 100, cursor: nil, sort: .init(rawValue: 0), completion:{ (contents, hasMore, cursor, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else if let contents = contents {
+      print("Number of contents: \(contents.count)")
+   }
+})
+```
+
+
