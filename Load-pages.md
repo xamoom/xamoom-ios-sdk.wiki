@@ -1,4 +1,5 @@
-As mentioned there are many ways to get a page from our backend. In this topic you will learn the different cases for loading pages and how to get pages for a given id, tag, user location or beacon. In the following parts of this topic, pages will be called contents like in our SDK.
+As mentioned there are many ways to get a page from our backend. In this topic you will learn the different cases for loading pages and how to get pages for a given id, tag, user location or beacon. All following calls are defined in [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
+In the following parts of this topic, pages will be called contents like in our SDK.
 
 ## Additional Parameters
 
