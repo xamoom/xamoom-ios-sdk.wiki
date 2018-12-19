@@ -1,6 +1,6 @@
-To make any API Call you want the [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) class is needed. For a more detail description read the [API Model Specifications](https://github.com/xamoom/xamoom.github.io/wiki/API-Model-Specifications) topic.
+Now its time to learn how to use the [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) and how to handle calls against our backend. If you not know what XMMEnduserApi is, read our [Getting started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started) topic.
 
-## Make a call
+## Make your first call
 
 ```swift
 let api = XMMEnduserApi(apiKey: "API-KEY")
@@ -13,8 +13,14 @@ api.system(completion: { (system, error) in
 })
 ```
 
-XMMEnduserApi functions, handle the api call results with a completion. These compilations always have a result and an error parameter. Both of them are optional, so please implement a null check to avoid NullPointerExceptions.
+XMMEnduserApi functions, handle the api call results with completions. These completions always have a result, an error and additional parameters in multiple cases. All of them are optional, so please implement a null check to avoid NullPointerExceptions.
 
 ## Never hardcode ids!
 
 **This is very important!** Never ever hardcode any Id in your application. Not even the one of your system. Always use your API key to get your system, without id and from there on use the relationships to get objects like Style or Settings. Also never hardcode Content Ids, always query for them by tags or use location identifiers to get content that is connected to a place or object. This will make your life a lot easier and makes your solution a lot more flexible.
+
+For a more detail description read the [API Model Specifications](https://github.com/xamoom/xamoom.github.io/wiki/API-Model-Specifications) topic.
+
+## Next Steps
+* [Working with Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-pages)
+* [Working with Spots](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-spots)
