@@ -92,3 +92,17 @@ api.contents(withName: "brand name", pageSize: 100, cursor: nil, sort: .init(raw
    }
 })
 ```
+
+### Contents with location
+
+If you need to get all contents within 40 meter radius around the user, you can call this function of XMMEnduserApi. You only have to set the user location and will get an array of XMMContent around the user.
+
+```swift
+api.contents(with: userLocation, pageSize: 100, cursor: nil, sort: .init(rawValue: 0), completion:{ (contents, hasMore, cursor, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else if let contents = contents {
+      print("Number of contents: \(contents.count)")
+   }
+})
+```
