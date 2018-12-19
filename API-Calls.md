@@ -1,4 +1,7 @@
-Now its time to learn how to use the [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) and how to handle calls against our backend. If you not know what XMMEnduserApi is, read our [Getting started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started) topic.
+All xamoom APIs follow the json:api convetions. These shared conventions, increase productivity, take advantage of generalized tooling. Before getting started with our APIs you should inform yourself about these conventions at the [jsonapi.org](http://jsonapi.org/).
+After you've done that keep on reading of how the [xamoom APIs](https://github.com/xamoom/xamoom.github.io/wiki/Overall-API-concepts) are structured and how we implemented these conventions for different use cases. 
+
+If you finished reading in our API concepts, its time to learn how to use the [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) and how to handle calls against our backend. If you not know what XMMEnduserApi is, read in our [Getting started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started) topic.
 
 ## Make your first call
 
