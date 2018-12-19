@@ -4,9 +4,6 @@ On this page you will learn how to work with Beacons and how to combine these wi
 
 Before you start implementing Beacons in you app, check that you already have the required Beacon informations.
 The Beacon UUID and your major Beacon ID. You can find your major Beacon ID in your system, just open Markers and select any of your listed markers. Now you can see many informations about the marker and also the major Beacon ID. The Beacon UUID is `de2b94ae-ed98-11e4-3432-78616d6f6f6d`.
-
-## Setup
-
 For Monitoring & Ranging iBeacons you need [CLLocationManager](https://developer.apple.com/documentation/corelocation/cllocationmanager), [CLLocation](https://developer.apple.com/documentation/corelocation/cllocation) and [CLBeaconRegion](https://developer.apple.com/documentation/corelocation/clbeaconregion). Also check [Apple Programming Guide for Location & Maps](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/RegionMonitoring/RegionMonitoring.html#//apple_ref/doc/uid/TP40009497-CH9-SW1).
 
 ## Setup
@@ -93,5 +90,96 @@ api.content(withBeaconMajor: MAJOR_BEACON, minor: loadedBeacon.minor, completion
 })
 ```
 
-## Next Step
-* [Show Push Notifications for Beacon](https://github.com/xamoom/xamoom-ios-sdk/wiki/Push-Notifications)
+## Beacon Notification
+To show a notification if a user enters a beacon region you need to implement the Beacon logic as described above. 
+
+#### 1. Notification names
+
+Add an struct for Notification names for using the same names in the whole app. 
+
+```swift 
+struct LocationNotificationName {
+  static let beaconRange = NSNotification.Name.init("BeaconRangeNotification")
+  static let beaconExit = NSNotification.Name.init("BeaconExitNotification")
+}
+```
+
+#### 2. NotificationCenter observer
+
+Add a NotificationCenter observer for beaconRange and exitBeacon in your AppDelegate.
+
+```swift
+NotificationCenter.default.addObserver(self,
+                                       selector: #selector(didRangeBeacons(notification:)),
+                                       name: LocationNotificationName.beaconRange,
+                                       object: nil)
+NotificationCenter.default.addObserver(self,
+                                       selector: #selector(didExitBeaconRegion(notification:)),
+                                       name: LocationNotificationName.beaconExit,
+                                       object: nil)
+```
+
+#### 3. Observer selectors
+
+Add two #selector functions in AppDelegate. One will be called when 
+
+```swift
+@objc func didRangeBeacons(notification: Notification) {
+   var beacons: [CLBeacon] = []
+    
+   if let items = notification.userInfo?["BEACON_KEY"] {
+      beacons = items as! [CLBeacon]
+   }
+    
+   if beacons.count > 0 {
+      if let minor = beacons.first?.minor {
+         api.content(withBeaconMajor: MAJOR_BEACON, minor: loadedBeacon.minor, completion: {(content, error) in
+            if let error = error {
+               print("Error: \(error)")
+            } else if let content = content {
+               print("Content: \(content)")
+            }
+         })
+      }
+   }
+}
+```
+In **didRangeBeacons(notification:)** function you will get a beacon array from notifications userInfo for your given key. If the array is not empty, the content for the first item will be loaded.
+
+```swift  
+@objc func didExitBeaconRegion(notification: Notification) {
+   if #available(iOS 10.0, *) {
+      let center = UNUserNotificationCenter.current()
+      center.removeAllPendingNotificationRequests()
+      center.removeAllDeliveredNotifications()
+   } else {
+      UIApplication.shared.cancelAllLocalNotifications()
+   }
+   UIApplication.shared.applicationIconBadgeNumber = 0
+   UIApplication.shared.cancelAllLocalNotifications()
+}
+```
+In **didExitBeaconRegion(notification:)** the current notifications will be removed from the UIApplication.
+
+#### 4. Post a notification 
+
+To post a notification when user exits a region you have to add the following lines in the didExitRegion of your beacon logic.
+
+```swift
+func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
+   let name = LocationNotificationName.beaconExit
+   let regionKey = "region"
+   let center = NotificationCenter.default
+   let userInfo = [regionKey: region]
+   center.post(name: name, object: nil, userInfo: userInfo)
+}
+```
+
+To post a notification when ranging a beacon just add the following code lines.
+
+```swift
+func locationManager(_ manager: CLLocationManager, didRangeBeacons beacons: [CLBeacon], in region: CLBeaconRegion) {
+   let center = NotificationCenter.default
+   center.post(name: LocationNotificationName.beaconRange, object: nil, userInfo: [LocationHelper.beaconsKey: beacons])
+}
+```
