@@ -1,1 +1,44 @@
-load
+As mentioned there are many ways to get a page from our backend. In this topic you will learn the different cases for loading pages and how to get pages for a given id, tag, user location or beacon. In the following parts of this topic, pages will be called contents like in our SDK.
+
+## Additional Parameters
+
+It does not matter what kind of case you are using, there are a few important parameters each call can be send to the backend. 
+
+#### sort:
+If you are loading a list of contents there is a sorting parameter where you can define if the contents should be ordered ascending or decending by their names. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
+
+#### reason:
+This parameter describes why a content will be loaded and is primary used to get a better statistics on the xamoom dashboard. Possible use cases are, when a content will be load after clicking a notification or when a content will be show because user is near a iBeacon. For get knowledge about all reasons, check out [XMMReasons](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMReasons.h)
+
+#### contitions:
+
+#### filter:
+When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter: parameter of the call. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class, where you can set up to five different filter options. These options are, a specific name, an array of tags, fromDate, toDate and a specific spotId.
+
+## Content with id
+
+One of the most used cases is to load a content with a given id.
+
+```swift
+api.content(withID: "contentId", completion: { (content, error) in
+   if let error = error {
+      print("Error \(error)")
+   } else if let content = content {
+      print("Content: \(content)")
+   }
+})
+```
+
+## Content with location identifier
+
+Another way to get a content is to call the contentWithLocationIdentifier function of XMMEnduserApi. You will call this function after scanning a QR code or a NFC Tag. How to get the location identifier in this two cases, is described [here](https://github.com/xamoom/xamoom.github.io/wiki/Core-Concepts#access-interfaces-markers-spots--how-to-find-the-right-content)
+
+```swift
+api.content(withLocationIdentifier: "location-identifier", completion: { (content, error) in
+if let error = error {
+      print("Error \(error)")
+   } else if let content = content {
+      print("Content: \(content)")
+   }
+})
+```
