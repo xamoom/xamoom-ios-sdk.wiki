@@ -15,7 +15,11 @@ This parameter describes why a content will be loaded and is primary used to get
 #### filter:
 When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter: parameter of the call. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class, where you can set up to five different filter options. These options are, a specific name, an array of tags, fromDate, toDate and a specific spotId.
 
-## Content with id
+## Load one specific content
+
+There are three ways to load one specific content, and all of these calls have a XMMContent and an Error as result. Both are optional and can be null, so implement a null check to avoid NullPointerExceptions.
+
+### Content with id
 
 One of the most used cases is to load a content with a given id.
 
@@ -29,7 +33,7 @@ api.content(withID: "contentId", completion: { (content, error) in
 })
 ```
 
-## Content with location identifier
+### Content with location identifier
 
 Another way to get a content is to call the contentWithLocationIdentifier function of XMMEnduserApi. You will call this function after scanning a QR code or a NFC Tag. How to get the location identifier in this two cases, is described [here](https://github.com/xamoom/xamoom.github.io/wiki/Core-Concepts#access-interfaces-markers-spots--how-to-find-the-right-content)
 
@@ -43,7 +47,7 @@ if let error = error {
 })
 ```
 
-## Content with Beacon
+### Content with Beacon
 
 One SDK function is to load a content for a ranged beacon. All you need is your beacon MAJOR_ID and the MINOR_ID of the specific beacon. 
 
@@ -53,6 +57,24 @@ if let error = error {
       print("Error \(error)")
    } else if let content = content {
       print("Content: \(content)")
+   }
+})
+```
+
+## Load a content array
+
+The SDK also implements calls for loading a list of contents. The result of these calls includes an array of XMMContent, a bool flag "hasMore", a String "cursor" and an Error. All of these fields are also optional and can be null.
+
+### Load contents with tag
+
+One of the most common ways to load contents is with tags. A popular use case is to load and show all contents on the start screen with the tag "start". 
+
+```swift 
+api.contents(withTags: ["tag"], pageSize: 100, cursor: nil, sort: .init(rawValue: 0), filter: nil, completion: { (contents, hasMore, cursor, error) in
+   if let error = error {
+      print("Error: \(error)")
+   } else if let contents = contents {
+      print("Number of contents: \(contents.count)")
    }
 })
 ```
