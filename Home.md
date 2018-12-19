@@ -1,17 +1,22 @@
-With this SDK you are able to create your own iOS applications connected to the xamoom-cloud.
+# Welcome iOS Developers
 
-## What is xamoom?
-xamoom connects physical places and real life objects with content items. This means xamoom is basically a location based service platform, but it does not only use your location to identify what to do. So, let's call it a context based service platform. [read more](https://github.com/xamoom/xamoom.github.io/wiki)
+This is the right place to start for every iOS developer, who want's to make use of xamoom's powerful service infrastructure in their own apps. The xamoom iOS SDK is our own communication layer for our API. With it you are able to load Contents and Spots, receiving Push Notifications and also interact with iBeacons, NFC tags and QR codes.
 
-# Implementation
-- [API Calls](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls)
-- [API Documentation](http://xamoom.github.io/xamoom-ios-sdk/docs/html/index.html)
-- [Getting Started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started)
+But before you start, you should have read the topics [Core Concepts](https://github.com/xamoom/xamoom.github.io/wiki/Core-Concepts) and [API Model Specifications](https://github.com/xamoom/xamoom.github.io/wiki/API-Model-Specifications) to better understand our system.
 
-# App Showcase
-We developed a simple [Demo App](https://github.com/xamoom/xamoom-demo) for showing the implementation of our SDK.
+# Developing with the SDK
 
-If you developed an app with our xamoom-ios-sdk, please let us know: [apps@xamoom.com](mailto:apps@xamoom.com)
+To develop with our SDK, you should read the following topics you are interested in.
 
-# Developer Documentation
-- [Contributing](https://github.com/xamoom/xamoom-ios-sdk/wiki/Contributing)
+* [Getting Started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started)
+* [API Calls](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls)
+* [Working with Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-pages)
+* [Working with Spots](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-spots)
+* [iBeacons](https://github.com/xamoom/xamoom-ios-sdk/wiki/iBeacons)
+* [Push Notifications](https://github.com/xamoom/xamoom-ios-sdk/wiki/Push-Notifications)
+* [Offline usage](https://github.com/xamoom/xamoom-ios-sdk/wiki/Offline-usage)
+
+# Requirements
+
+* ARC
+* Minimum iOS Target: iOS 8
