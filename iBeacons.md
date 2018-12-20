@@ -21,6 +21,7 @@ beaconRegion.notifyOnExit = true      // If true the delegate will be notified v
 
 ### User Location
 
+Do not forget to add NSLocationAlwaysAndWhenInUseUsageDescription and NSLocationWhenInUseUsageDescription to your Info.plist file. Without these informations you are not allowed to use any location based function. Read in Apples [Requesting Always Authorization](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/requesting_always_authorization) guidelines.
 To get the current user location, first you have to define CLLocationManager with your own settings.
 
 ```swift
