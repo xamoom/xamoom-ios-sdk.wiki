@@ -1,14 +1,41 @@
-At this page you can find a explanation, how to display a loaded content and how to handle the [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h) class.
+For showing a page properly you need to know how to load a page and how API Calls work in the SDK, if you have not read [Load pages] and [API Calls] you should do this before. When you already read this topics you are ready to go on. First of all you need to know that a page is called content in our SDK and the [XMMContent] class maps any content JSON result, to a usable object to work with.
+This content object holds the [contentBlocks] parameter, this is an array of [XMMContentBlock]. The XMMContentBlock class can hold any parameter which can be set in the CMS, but the most important parameter is the [blockType] parameter. In our SDK we implemented for each of the available values a single TableViewCell. What this blockType is and which value represents which block can you read [here]. For handling these TableViewCells the [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h) class will be used. XMMContentBlocks handles the UITableViewDataSource and the UITableViewDelegate and sets the correct XMMContentTableViewCell for each blockType.
 
-## XMMContentBlocks and UITableView
+## Preperations
 
-With the XMMContentBlocks class you do not need to worry how your tableView gets handled anymore. With setting the tableViews **datasource** to contentBlocks **dataSource**, the XMMContentBlocks class will handle all **dataSource** functions automatically for you.
+First of all you have to implement a UITableView in the Controller you want to show a content. Also you have to create a XMMContentBlocks object.
+
+```swift
+contentBlocks = XMMContentBlocks(tableView: tableView,
+                                     api: api)
+```
+
+After successfully done this you will set the contentBlocks and the tableView delegate to self. These delegates will handle any click action for the TableViewCells.
+Also you have to outsource the UITableViewDelegate functionality to your XMMContentBlocks object.
 
 ```swift 
+contentBlocks.delegate = self
+tableView.delegate = self
 tableView.dataSource = contentBlocks
 ```  
 
-For handling the click action of an UITableViewCell, just set the tableView **delegate** to self and implement the **didSelectRow** function of the UITableView. To react to the specific content block click action you have to call **didSelectRowAt** in the UITableView datasource function.
+For understanding how the delegate functions work and how different blokckTypes affect the click behavior, check the [didSelectRowAtIndexPath] of the XMMContentBlock.
+
+### XMMContentBlocksDelegate
+
+The only blockType which work differently than everyone else, is the blockType 6. For handling this click event you need to implement the [XMMContentBlocksDelegate](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L52) in your Controller, for reacting to a click action of this content. 
+
+```swift
+extension ContentViewController : XMMContentBlocksDelegate {
+  func didClickContentBlock(_ contentID: String!) {
+    // handles contentBlock click action, if contentBlock type is 6 (Type = ContentBlock).
+  }
+}
+```
+
+### UITableViewDelegate
+
+For handling any other blockType click action, just set the tableView **delegate** to self and implement the **didSelectRow** function of the UITableView. To react to the specific content block click action you have to call **didSelectRowAt** in the UITableView datasource function.
 
 ```swift
 extension ContentViewController : UITableViewDelegate {
@@ -20,23 +47,7 @@ extension ContentViewController : UITableViewDelegate {
 }
 ```
 
-Also set the XMMContentBlocks **delegate** to self for handling XMMContentBlock **blockType** "6". 
-
-```swift
-contentBlocks.delegate = self
-```
-
-Now you just have to implement the [XMMContentBlocksDelegate](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L52) in your UIViewController.
-
-```swift
-extension ContentViewController : XMMContentBlocksDelegate {
-  func didClickContentBlock(_ contentID: String!) {
-    // handles contentBlock click action, if contentBlock type is 6 (Type = ContentBlock).
-  }
-}
-```
-
-## Lifecycle
+## Content Blocks viewWillAppear
 
 To show content in the UITableView you have to call [contentBlocks.viewWillAppear()](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L91) in the UIViewControllers **viewWillAppear** function.
 After calling this line, XMMContentBlocks is able to show any content.
@@ -47,6 +58,7 @@ override func viewWillAppear(_ animated: Bool) {
 }
 ```
 
+## Content Block viewWillDisappear
 When the UIViewController calls the **viewWillDisappear** function, also call [contentBlocks.viewWillDisappear()](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L97). This will ensure that all observers will be removed and every played sound will be stoped.
 
 ```swift
@@ -55,22 +67,19 @@ override func viewWillDisappear(_ animated: Bool) {
 }
 ```
 
-## Display content with XMMContentBlocks
+## Show content
 
-There are two way to display the a content. With or without a header. 
-If you want to show content with the header, just call the [displayContent(content)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104) function of XMMContentBlocks.
+After properly setup the XMMContentBlocks class and implementing the delegates the contentBlocks object is ready for show a content. To show a content call [displayContent(content)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104) of the XMMContentBlock class.
 
 ```swift
 self.contentBlocks.display(self.content)
 ```
 
-To display a content without the header you have to call the [display(content, addHeader)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104)  function
+If you do not want to show the contents **title** and **contentsDescription** on the top, just call the [display(content, addHeader)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104) function.
 
 ```swift
 self.contentBlocks.display(self.content, addHeader: false)
 ```
-
-When you are not displaying the header, the contents **title** and **contentsDescription** will not be shown on the top of the UIViewController.
 
 ## Custom Style
 
