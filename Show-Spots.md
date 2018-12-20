@@ -1,4 +1,4 @@
-Once you have loaded your spots in any kind of way we described in the [Load spots] topic, you are now ready to show them on a MKMapView.
+Once you have loaded your spots in any kind of way we described in the [Load spots](https://github.com/xamoom/xamoom-ios-sdk/wiki/Load-spots) topic, you are now ready to show them on a MKMapView.
 
 ## MKMapView setup
 
