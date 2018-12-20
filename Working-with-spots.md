@@ -1,4 +1,4 @@
-Now you know how to make an [API Call](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls) against our backend and [how to use](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started) the XMMEnduserApi. So its time to learn how to load spots of your system. The spot related class is the [XMMContent](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h). This class maps any content JSON result, to a usable object to work with. 
+Now you know how to make an [API Call](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls) against our backend and [how to use](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started) the XMMEnduserApi. So its time to learn how to load spots of your system. The spot related class is the [XMMSpot](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMSpot.h). This class maps any content JSON result, to a usable object to work with. 
 
 ## Load spots
 
