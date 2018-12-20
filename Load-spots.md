@@ -16,7 +16,7 @@ api.spots(withTags:["tag"], pageSize: 100, cursor: cursor, options: .includeCont
 
 Here we are loading all spots for the tag "tag". With the [options parameter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L33) we include contentID to the spot and the [sort parameter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L89) is "none". 
 
-## next Step
+## Next Step
 * [Show Spot](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-spots)
 
 ## Related sources
