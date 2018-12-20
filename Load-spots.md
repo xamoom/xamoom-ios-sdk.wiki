@@ -1,4 +1,4 @@
-In this topic you will learn how to download spots and how to show loaded spots on a [MKMapView](https://developer.apple.com/documentation/mapkit/mkmapview). If your app uses the current user location do not forget to add NSLocationAlwaysAndWhenInUseUsageDescription and NSLocationWhenInUseUsageDescription to your Info.plist file. Without these informations you are not allowed to use any location based function. Read in Apples [Requesting Always Authorization](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/requesting_always_authorization) guidelines.
+As mentioned there are many ways to get a spot from our backend. In this topic you will learn the different cases for loading spots and how to get spots for a given id, tag, a location or a specific name. All following calls are defined in [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
 
 ## Load XMMSpots
 
