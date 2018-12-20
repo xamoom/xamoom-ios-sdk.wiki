@@ -39,7 +39,7 @@ locationManager.startMonitoring(for: beaconRegion)
 locationManager.startRangingBeacons(in: beaconRegion)
 ```
 
-## Implement CLLocationManagerDelegate functions
+## CLLocationManagerDelegate
 
 To handle Beacons when user changes the location or is moving, implement CLLocationManagerDelegate functions.
 
@@ -74,4 +74,7 @@ func locationManager(_ manager: CLLocationManager, didRangeBeacons beacons: [CLB
 }
 ```
 
-For a more detailed implementation guide, check the [LocationHelper](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Helper/LocationHelper.swift) of our [Demo App](https://github.com/xamoom/xamoom-demo). 
+For a more detailed implementation guide, check the [LocationHelper](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Helper/LocationHelper.swift) of our [Demo App](https://github.com/xamoom/xamoom-demo).
+
+## Next Step
+* [Show Beacon Notifications](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-Beacon-Notification) 
