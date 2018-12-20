@@ -1,5 +1,5 @@
-For showing a page properly you need to know how to load a page and how API Calls work in the SDK, if you have not read [Load pages] and [API Calls] you should do this before. When you already read this topics you are ready to go on. First of all you need to know that a page is called content in our SDK and the [XMMContent] class maps any content JSON result, to a usable object to work with.
-This content object holds the [contentBlocks] parameter, this is an array of [XMMContentBlock]. The XMMContentBlock class can hold any parameter which can be set in the CMS, but the most important parameter is the [blockType] parameter. In our SDK we implemented for each of the available values a single TableViewCell. What this blockType is and which value represents which block can you read [here]. For handling these TableViewCells the [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h) class will be used. XMMContentBlocks handles the UITableViewDataSource and the UITableViewDelegate and sets the correct XMMContentTableViewCell for each blockType.
+For showing a page properly you need to know how to load a page and how API Calls work in the SDK, if you have not read [Load pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Load-pages) and [API Calls](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls) you should do this before. When you already read this topics you are ready to go on. First of all you need to know that a page is called content in our SDK and the [XMMContent](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h) class maps any content JSON result, to a usable object to work with.
+This content object holds the [contentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h#L45) parameter, this is an array of [XMMContentBlock](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContentBlock.h). The XMMContentBlock class can hold any parameter which can be set in the CMS, but the most important parameter is the [blockType](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContentBlock.h#L33) parameter. In our SDK we implemented for each of the available values a single TableViewCell. What this blockType is and which value represents which block can you read [here]. For handling these TableViewCells the [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h) class will be used. XMMContentBlocks handles the UITableViewDataSource and the UITableViewDelegate and sets the correct XMMContentTableViewCell for each blockType.
 
 ## Preperations
 
@@ -10,7 +10,7 @@ contentBlocks = XMMContentBlocks(tableView: tableView,
                                      api: api)
 ```
 
-After successfully done this you will set the contentBlocks and the tableView delegate to self. These delegates will handle any click action for the TableViewCells.
+After successfully done this you will set the contentBlock´s and the tableView´s delegate to self. These delegates will handle any click action for the TableViewCells.
 Also you have to outsource the UITableViewDelegate functionality to your XMMContentBlocks object.
 
 ```swift 
@@ -19,7 +19,7 @@ tableView.delegate = self
 tableView.dataSource = contentBlocks
 ```  
 
-For understanding how the delegate functions work and how different blokckTypes affect the click behavior, check the [didSelectRowAtIndexPath] of the XMMContentBlock.
+For understanding how the delegate functions work and how different blokckTypes affect the click behavior, check the [didSelectRowAtIndexPath](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.m#L274) of contentBlocks.
 
 ### XMMContentBlocksDelegate
 
@@ -47,7 +47,7 @@ extension ContentViewController : UITableViewDelegate {
 }
 ```
 
-## Content Blocks viewWillAppear
+### viewWillAppear
 
 To show content in the UITableView you have to call [contentBlocks.viewWillAppear()](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L91) in the UIViewControllers **viewWillAppear** function.
 After calling this line, XMMContentBlocks is able to show any content.
@@ -58,7 +58,7 @@ override func viewWillAppear(_ animated: Bool) {
 }
 ```
 
-## Content Block viewWillDisappear
+### viewWillDisappear
 When the UIViewController calls the **viewWillDisappear** function, also call [contentBlocks.viewWillDisappear()](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L97). This will ensure that all observers will be removed and every played sound will be stoped.
 
 ```swift
@@ -69,7 +69,7 @@ override func viewWillDisappear(_ animated: Bool) {
 
 ## Show content
 
-After properly setup the XMMContentBlocks class and implementing the delegates the contentBlocks object is ready for show a content. To show a content call [displayContent(content)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104) of the XMMContentBlock class.
+After properly setup the XMMContentBlocks class and implementing the delegates the contentBlocks object is ready for show a content. To show a content call [displayContent(content)](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h#L104) of the XMMContentBlocks class.
 
 ```swift
 self.contentBlocks.display(self.content)
@@ -111,4 +111,5 @@ self.contentBlocks.updateFontSize(to: .BigFontSize) //.BigFontSize, .BiggerFontS
 ## Related sources
 * [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h)
 * [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h)
+* [XMMContentBlock](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContentBlock.h)
 * [ContentViewController](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Content/ContentViewController.swift)
