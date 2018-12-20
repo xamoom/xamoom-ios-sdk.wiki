@@ -11,7 +11,8 @@ If you are loading a list of contents there is a sorting parameter where you can
 #### reason:
 This parameter describes why a content will be loaded and is primary used to get a better statistics on the xamoom dashboard. Possible use cases are, when a content will be load after clicking a notification or when a content will be show because user is near a iBeacon. For get knowledge about all reasons, check out [XMMReasons](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMReasons.h)
 
-#### contitions:
+#### options:
+This parameter should be set if you want to load a specific kind of contents. When setting options you **only** get contents for the given [XMMContentOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L15). 
 
 #### filter:
 When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter: parameter of the call. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class, where you can set up to five different filter options. These options are, a specific name, an array of tags, fromDate, toDate and a specific spotId.
