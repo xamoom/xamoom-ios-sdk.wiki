@@ -1,17 +1,16 @@
-As mentioned there are many ways to get a page from our backend. In this topic you will learn the different cases for loading pages and how to get pages for a given id, tag, user location or beacon. All following calls are defined in [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
-In the following parts of this topic, pages will be called contents like in our SDK.
+In this guide you will learn about all the different ways of loading pages like getting a page with a given id, by tags, by location or beacon. All following API calls are defined in [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
 
 ## Additional Parameters
 
-It does not matter what kind of case you are using, there are a few important parameters each call can be send to the backend. 
+It does not matter what call you are using, there are a few important parameters which you can use in all of them. 
 
-#### sort:
-If you are loading a list of contents there is a sorting parameter where you can define if the contents should be ordered ascending or decending by their names. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
+#### Sort
+If you are loading a list of content items there is a sorting parameter to define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
 
-#### reason:
-This parameter describes why a content will be loaded and is primary used to get a better statistics on the xamoom dashboard. Possible use cases are, when a content will be load after clicking a notification or when a content will be show because user is near a iBeacon. For get knowledge about all reasons, check out [XMMReasons](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMReasons.h)
+#### Reason
+This parameter specifies why a content will be loaded and is primary used to get better statistics on the xamoom dashboard. Possible use cases are, when a content is loaded after clicking a notification (opening rate) or if a content will be show because a user is near an iBeacon. It is very important to always send the right reason in the right case. All possible reasons are listed in [XMMReasons](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMReasons.h)
 
-#### options:
+#### Options
 This parameter should be set if you want to load a specific kind of contents. When setting options you **only** get contents for the given [XMMContentOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L15). 
 
 #### filter:
