@@ -11,18 +11,19 @@ If you are loading a list of content items there is a sorting parameter to defin
 This parameter specifies why a content will be loaded and is primary used to get better statistics on the xamoom dashboard. Possible use cases are, when a content is loaded after clicking a notification (opening rate) or if a content will be show because a user is near an iBeacon. It is very important to always send the right reason in the right case. All possible reasons are listed in [XMMReasons](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMReasons.h)
 
 #### Options
-This parameter should be set if you want to load a specific kind of contents. When setting options you **only** get contents for the given [XMMContentOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L15). 
+This is currently only used to specify if the call should write statistics or not. See -> [XMMContentOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L15). 
 
-#### filter:
-When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter: parameter of the call. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class, where you can set up to five different filter options. These options are, a specific name, an array of tags, fromDate, toDate and a specific spotId.
+#### Filter
+When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter parameter. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class. There you can set up to five different filter options. These options are:
+* name (Fulltextr Query)
+* Array of tags (treated as OR)
+* from Date 
+* to Date
+* A Spot Id (will only return the content item bound to this specific Spot)
 
-## Load one specific content
+# Content by id
 
-There are three ways to load one specific content, and all of these calls have a XMMContent and an Error as result. Both are optional and can be null, so implement a null check to avoid NullPointerExceptions.
-
-### Content with id
-
-One of the most used cases is to load a content with a given id.
+Will return the content item with the given Id.
 
 ```swift
 api.content(withID: "contentId", completion: { (content, error) in
@@ -34,7 +35,7 @@ api.content(withID: "contentId", completion: { (content, error) in
 })
 ```
 
-### Content with location identifier
+# Content by location identifier
 
 Another way to get a content is to call the contentWithLocationIdentifier function of XMMEnduserApi. You will call this function after scanning a QR code or a NFC Tag. How to get the location identifier in this two cases, is described [here](https://github.com/xamoom/xamoom.github.io/wiki/Core-Concepts#access-interfaces-markers-spots--how-to-find-the-right-content)
 
@@ -48,9 +49,9 @@ if let error = error {
 })
 ```
 
-### Content with Beacon
+# Content by Beacon Id
 
-One SDK function is to load a content for a ranged beacon. All you need is your beacon MAJOR_ID and the MINOR_ID of the specific beacon. 
+One SDK function is to load a content for a ranged beacon. All you need is your beacon's MAJOR ID and the MINOR ID. 
 
 ```swift
 api.content(withBeaconMajor: 0, minor: 0, completion: { (content, error) in
@@ -62,13 +63,13 @@ if let error = error {
 })
 ```
 
-## Load a content array
+# Query Content
 
-The SDK also implements calls for loading a list of contents. The result of these calls includes an array of XMMContent, a bool flag "hasMore", a String "cursor" and an Error. All of these fields are also optional and can be null.
+The SDK also implements calls for loading a list of content items. The result of these calls includes an array of XMMContent, a flag "hasMore", a String "cursor" and an Error. All of these fields are optional and can be null.
 
-### Contents with tags
+## Content items by tags
 
-One of the most common ways to load contents is with tags. A popular use case is to load and show all contents on the start screen with the tag "start". 
+In this example we load all content items that have the tag "start". 
 
 ```swift 
 api.contents(withTags: ["tag"], pageSize: 100, cursor: nil, sort: .init(rawValue: 0), filter: nil, completion: { (contents, hasMore, cursor, error) in
@@ -80,9 +81,9 @@ api.contents(withTags: ["tag"], pageSize: 100, cursor: nil, sort: .init(rawValue
 })
 ```
 
-### Contents with name
+### Content items by name
 
-You can also load contents for a given name, for instance your brand name. So if you have one or more content names contains "brand name" you are using this kind of call.
+You can also load content items with a String as part of their name. This example will return content items with "brand name" as part of their name.
 
 ```swift
 api.contents(withName: "brand name", pageSize: 100, cursor: nil, sort: .init(rawValue: 0), completion: { (contents, hasMore, cursor, error) in
@@ -94,9 +95,9 @@ api.contents(withName: "brand name", pageSize: 100, cursor: nil, sort: .init(raw
 })
 ```
 
-### Contents with location
+### Content items by location
 
-If you need to get all contents within 40 meter radius around the user, you can call this function of XMMEnduserApi. You only have to set the user location and will get an array of XMMContent around the user.
+If you need to get all content items, bound to Spots within 40 meter arround a given location, you can call this function of XMMEnduserApi. You only have to set the location and will get an array of XMMContent around the user's location.
 
 ```swift
 api.contents(with: userLocation, pageSize: 100, cursor: nil, sort: .init(rawValue: 0), completion:{ (contents, hasMore, cursor, error) in
@@ -108,9 +109,9 @@ api.contents(with: userLocation, pageSize: 100, cursor: nil, sort: .init(rawValu
 })
 ```
 
-### Contents within dates
+### Contentitem within dates
 
-Another way is to load contents in a given date range. For this you set the fromDate and toDate parameter and you will get all contents in this range. You have to set at least one of these dates to make the call work. The fromDate defines the minimum data and the to date the maximum date of the result set. Its also possible to set a specific spotId you want to filter for.
+If the "event package" is activated, you can specifiy from and to dates on every content item in ther CMS and query for them by these dates. To do this you set the fromDate and toDate parameter of the query and you will get all content items in this range. You have to set at least one of these dates to make the call work. The fromDate defines the minimum date and the toDate the maximum date of the result set. It's also possible to set a specific spotId you want to filter for, which is also part of the "event package" feature.
 
 ```swift
 api.contents(from: Date(), to: Date(), relatedSpot: nil, pageSize: 100, cursor: nil, sort: .init(rawValue: 0), completion:{ (contents, hasMore, cursor, error) in
