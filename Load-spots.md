@@ -1,17 +1,15 @@
-As mentioned there are many ways to get a spot from our backend. In this topic you will learn the different cases for loading spots and how to get spots for a given id, tag, a location or a specific name. All following calls are defined in [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
+In this guide you will learn about all the different ways of loading spots like getting a spot with a given id, by tags, by location or name. All following calls are defined in [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
 
-## Additional Parameters
+It does not matter what call you are using, there are a few important parameters which you can use in all of them.
 
-It does not matter what kind of case you are using, there are a few important parameters each call can be send to the backend. 
+## Sort
+You can define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L89).
 
-#### sort:
-If you are loading a list of spots there is a sorting parameter where you can define if the spots should be ordered ascending or decending by their names. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L89).
+## Radius
+This will limit the result to spots within the given radius (meters) around a location. This only works if you also specify the center location in the query.
 
-#### radius:
-Only spots within the given radius around a location will be in the result array. The radius parameter must be set in meters. 
-
-#### options:
-This parameter should be set if you want to load a specific kind of spots. When setting options you **only** get spots for the given [XMMSpotOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L33). 
+## Options
+This is currently only used to specify if the call should write statistics or not. See -> [XMMSpotOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L33). 
 
 ## Spot with id
 
