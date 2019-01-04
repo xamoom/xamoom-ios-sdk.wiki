@@ -1,19 +1,17 @@
 In this guide you will learn about all the different ways of loading pages like getting a page with a given id, by tags, by location or beacon. All following API calls are defined in [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
 
-## Additional Parameters
-
 It does not matter what call you are using, there are a few important parameters which you can use in all of them. 
 
-#### Sort
-If you are loading a list of content items there is a sorting parameter to define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
+## Sort
+You can define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
 
-#### Reason
+## Reason
 This parameter specifies why a content will be loaded and is primary used to get better statistics on the xamoom dashboard. Possible use cases are, when a content is loaded after clicking a notification (opening rate) or if a content will be show because a user is near an iBeacon. It is very important to always send the right reason in the right case. All possible reasons are listed in [XMMReasons](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMReasons.h)
 
-#### Options
+## Options
 This is currently only used to specify if the call should write statistics or not. See -> [XMMContentOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L15). 
 
-#### Filter
+## Filter
 When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter parameter. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class. There you can set up to five different filter options. These options are:
 * name (Fulltextr Query)
 * Array of tags (treated as OR)
@@ -81,7 +79,7 @@ api.contents(withTags: ["tag"], pageSize: 100, cursor: nil, sort: .init(rawValue
 })
 ```
 
-### Content items by name
+## Content items by name
 
 You can also load content items with a String as part of their name. This example will return content items with "brand name" as part of their name.
 
@@ -95,7 +93,7 @@ api.contents(withName: "brand name", pageSize: 100, cursor: nil, sort: .init(raw
 })
 ```
 
-### Content items by location
+## Content items by location
 
 If you need to get all content items, bound to Spots within 40 meter arround a given location, you can call this function of XMMEnduserApi. You only have to set the location and will get an array of XMMContent around the user's location.
 
@@ -109,7 +107,7 @@ api.contents(with: userLocation, pageSize: 100, cursor: nil, sort: .init(rawValu
 })
 ```
 
-### Contentitem within dates
+## Content items within dates
 
 If the "event package" is activated, you can specifiy from and to dates on every content item in ther CMS and query for them by these dates. To do this you set the fromDate and toDate parameter of the query and you will get all content items in this range. You have to set at least one of these dates to make the call work. The fromDate defines the minimum date and the toDate the maximum date of the result set. It's also possible to set a specific spotId you want to filter for, which is also part of the "event package" feature.
 
