@@ -55,12 +55,12 @@ if let error = error {
 The SDK also implements calls for loading a list of content items. The result of these calls includes an array of XMMContent, a flag "hasMore", a String "cursor" and an Error. All of these fields are optional and can be null.
 
 ## Filter
-When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter parameter. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class. There you can set up to five different filter options. These options are:
+When you are calling a function, for loading an array of content items you are also able to filter the result with setting the filter parameter. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class. There you can set up to five different filter options. These options are:
 * name (Fulltextr Query)
 * Array of tags (treated as OR)
-* from Date 
-* to Date
-* A Spot Id (will only return the content item bound to this specific Spot)
+* from Date (Event Package)
+* to Date (Event Package)
+* A Spot Id (Event Package)
 
 ## Sort
 You can define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
