@@ -2,22 +2,11 @@ In this guide you will learn about all the different ways of loading pages like 
 
 It does not matter what call you are using, there are a few important parameters which you can use in all of them. 
 
-## Sort
-You can define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
-
-## Reason
+# Reason
 This parameter specifies why a content will be loaded and is primary used to get better statistics on the xamoom dashboard. Possible use cases are, when a content is loaded after clicking a notification (opening rate) or if a content will be show because a user is near an iBeacon. It is very important to always send the right reason in the right case. All possible reasons are listed in [XMMReasons](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMReasons.h)
 
-## Options
+# Options
 This is currently only used to specify if the call should write statistics or not. See -> [XMMContentOption](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L15). 
-
-## Filter
-When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter parameter. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class. There you can set up to five different filter options. These options are:
-* name (Fulltextr Query)
-* Array of tags (treated as OR)
-* from Date 
-* to Date
-* A Spot Id (will only return the content item bound to this specific Spot)
 
 # Content by id
 
@@ -64,6 +53,17 @@ if let error = error {
 # Query Content
 
 The SDK also implements calls for loading a list of content items. The result of these calls includes an array of XMMContent, a flag "hasMore", a String "cursor" and an Error. All of these fields are optional and can be null.
+
+## Filter
+When you are calling a function, for loading an array of contents you are also able to filter the result with setting the filter parameter. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class. There you can set up to five different filter options. These options are:
+* name (Fulltextr Query)
+* Array of tags (treated as OR)
+* from Date 
+* to Date
+* A Spot Id (will only return the content item bound to this specific Spot)
+
+## Sort
+You can define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [XMMOptions](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMOptions.h#L55).
 
 ## Content items by tags
 
