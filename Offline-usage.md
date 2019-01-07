@@ -2,9 +2,9 @@ Since version 3.0.0 of the SDK you can also save the data offline. We use CoreDa
 
 There are two different ways to save entities offline. There is the manual approach, where you save the entities manually and have to remember in your project what you saved, so you can delete it again. The other approach is to use a storage module, that will manage the data.
 
-## Enable Offline Mode
+# Enable Offline Mode
 
-To enable the [offline](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L65) mode just call 
+To enable the [offline](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h#L65) enbale it during API setup.
 
 ```swift
 api.isOffline = true
@@ -12,7 +12,7 @@ api.isOffline = true
 
 When offline mode is enabled you are able to load offline data.
 
-### Save offline
+# Save offline
 
 We automatically download files from [XMMContent](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h), [XMMContentBlock](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContentBlock.h) and [XMMSpot](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMSpot.h).
 You can save these entities with an callback:
@@ -25,9 +25,9 @@ content.saveOffline({ (url, data, error) in
 
 To save the content´s data offline call the [saveOffline](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.h#L80) function of the XMMContent class.
 
-### Get offline data
+# Get offline data
 
-When you are enabled the offline mode for XMMEnduserApi you are now able to load the saved content like this
+If offline mode is enabled you can load the saved content like this
 
 ```swift
 api.content(withID: contentId, completion: { (content, error) in
@@ -39,9 +39,9 @@ api.content(withID: contentId, completion: { (content, error) in
 })
 ```
 
-### Delete offline data
+# Delete offline data
 
-Delete entities by calling [deleteOfflineCopy](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.m#L105).
+Delete entities from offline storage by calling [deleteOfflineCopy](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/mapping/XMMContent.m#L105).
 
 ```swift
 content.deleteOfflineCopy()
