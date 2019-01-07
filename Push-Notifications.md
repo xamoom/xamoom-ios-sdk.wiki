@@ -1,13 +1,13 @@
-In this topic you will lern how to handle Push Notification, register a device for GeoPush and handling GeoPush.
+In this topic you will learn how to handle Push Notification, register a device for GeoPush and how to handle GeoPush.
 
-With our push notification service you can either send a notification to every user, or just a selected part of users who are in a certain radius around a point.
+With our push notification service you can either send a notification to every user, or just a selected group of users who are in a certain radius around a point.
 To handle them in your app, you have to implement [Fire Base Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/ios/client) and register your app for [APN](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
 
-When you successfully set up Firebase to your project and registered your app for APN, you just have to register the receiveing devices in our system. This is would be done with the **pushDevice()** call from [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
+When you successfully set up Firebase in your project and registered your app for APN, you just have to register the device on our backend. This is done using the **pushDevice()** function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
 
-## Implementation
+# Implementation
 
-For using GeoPush you have to store your FCM token in our [XMMSimpleStorage](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMSimpleStorage.m), this class stores the token in the UserDefaults. This is required, because the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) class will load the token and the current user location from XMMSimpleStorage. If one of them is nil, the call will not be send to the backend and the device will not be registered for GeoPush.
+For using Push you have to store your FCM token in our [XMMSimpleStorage](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMSimpleStorage.m), this class stores the token in the UserDefaults. This is required, because the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) class will load the token and the current user location from XMMSimpleStorage. If one of them is nil, the call will not be send to the backend and the device will not be registered for Push.
 
 Every time the FCM token is refreshing or the user changes the location, you have to call the **pushDevice()** function. So you will update the current device with a new token or the new user location.
 
@@ -29,9 +29,9 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
   }
 ```
 
-### User location
+## User location
 
-Finally store the current user location to XMMSimpleStorage and also call [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h). The best place to add this logic is in CLLocationManagerDelegates didUpdateLocations function.
+Finally store the current user location to XMMSimpleStorage and also call the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h). The best place to add this logic is in CLLocationManagerDelegates didUpdateLocations function.
 
 ```swift
 func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
