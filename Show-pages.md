@@ -106,8 +106,8 @@ Update the font size with **updateFontSize(to: TextFontSize)**
 self.contentBlocks.updateFontSize(to: .BigFontSize) //.BigFontSize, .BiggerFontSize, .NormalFontSize
 ```
 
-## Next Steps
-* [Customize the SDK](https://github.com/xamoom/xamoom-ios-sdk/wiki/Customize-XMMContentBlocks-cell)
+## Customize Contentblocks
+You can also customize how ContentBlocks look by following the [ContentBlock Customizing](https://github.com/xamoom/xamoom-ios-sdk/wiki/Customize-XMMContentBlocks-cell) guide.
 
 ## Related sources
 * [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h)
