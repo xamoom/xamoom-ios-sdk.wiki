@@ -11,7 +11,7 @@ To develop with our SDK, you should read the following topics you are interested
 * [Getting Started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started)
 * [API Calls](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls)
 * [Working with Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-pages)
-* [Customize the SDK](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-XMMContentBlocks)
+  * [ContentBlock Customizing](https://github.com/xamoom/xamoom-ios-sdk/wiki/Customize-XMMContentBlocks-cell)
 * [Working with Spots](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-spots)
 * [iBeacons](https://github.com/xamoom/xamoom-ios-sdk/wiki/iBeacons)
 * [Beacon Notification](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-Beacon-Notification)
