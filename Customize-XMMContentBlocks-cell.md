@@ -21,7 +21,7 @@ To register your cell you have to call **register** with your new nib.
 self.contentBlocks.tableView.register(UINib(nibName: "CustomTableViewCell", bundle: .main), forCellReuseIdentifier: "XMMContentBlockTableViewCell")
 ```
 
-# 4. Create XMMContentBlock2TableViewCell, XMMContentBlock3TableViewCell or XMMContentBlock6TableViewCell
+# 4. Additional things for block type 2,3 and 6
 
 If you want to customize [XMMContentBlock2TableViewCell](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock2TableViewCell.h), [XMMContentBlock3TableViewCell](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock3TableViewCell.h) or [XMMContentBlock6TableViewCell](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock6TableViewCell.h) you have to create a new class and inherit from [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h). In this class you have to override **tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath)**
 This is needed because [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.h) handles the click action for these three cells and otherwise it will not trigger your custom cell click action.
