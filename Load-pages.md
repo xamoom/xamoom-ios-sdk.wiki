@@ -56,7 +56,7 @@ The SDK also implements calls for loading a list of content items. The result of
 
 ## Filter
 When you are calling a function, for loading an array of content items you are also able to filter the result with setting the filter parameter. For this you are using the [XMMFilter](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMFilter.h#L21) class. There you can set up to five different filter options. These options are:
-* name (Fulltextr Query)
+* name (Fulltext Query)
 * Array of tags (treated as OR)
 * from Date (Event Package)
 * to Date (Event Package)
