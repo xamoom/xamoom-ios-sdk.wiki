@@ -70,7 +70,7 @@ You can define the ordering, ascending or decending. You can also specify the at
 In this example we load all content items that have the tag "start". 
 
 ```swift 
-api.contents(withTags: ["tag"], pageSize: 100, cursor: nil, sort: .init(rawValue: 0), filter: nil, completion: { (contents, hasMore, cursor, error) in
+api.contents(withTags: ["start"], pageSize: 100, cursor: nil, sort: .init(rawValue: 0), filter: nil, completion: { (contents, hasMore, cursor, error) in
    if let error = error {
       print("Error: \(error)")
    } else if let contents = contents {
@@ -95,7 +95,7 @@ api.contents(withName: "brand name", pageSize: 100, cursor: nil, sort: .init(raw
 
 ## Content items by location
 
-If you need to get all content items, bound to Spots within 40 meter arround a given location, you can call this function of XMMEnduserApi. You only have to set the location and will get an array of XMMContent around the user's location.
+If you need to get all content items, bound to Spots within 40 meter around a given location, you can call this function of XMMEnduserApi. You only have to set the location and will get an array of XMMContent around the user's location.
 
 ```swift
 api.contents(with: userLocation, pageSize: 100, cursor: nil, sort: .init(rawValue: 0), completion:{ (contents, hasMore, cursor, error) in
