@@ -123,7 +123,7 @@ api.contents(from: Date(), to: Date(), relatedSpot: nil, pageSize: 100, cursor: 
 
 ## Recommended Content
 
-xamoom also offers persona recommendations for single users. To make this work it is important that you understand how [Ephemeral Id](https://github.com/xamoom/xamoom.github.io/wiki/Counting-monthly-active-users-and-enhancing-the-user-experience) and that you also always send the right content reason and all calls. The result of this call changes based on the user's interaction with content and also depending on date and time.
+xamoom also offers personal recommendations for single users. To make this work it is important that you understand how [Ephemeral Id](https://github.com/xamoom/xamoom.github.io/wiki/Counting-monthly-active-users-and-enhancing-the-user-experience) works and that you also always send the right content reason and all calls. The result of this call changes based on the user's interaction with content and also depending on date and time.
 
 ```swift
 api.contentRecommendations(completion: { (contents, hasMore, cursor, error) in
