@@ -44,6 +44,28 @@ func locationManager(_ manager: CLLocationManager, didUpdateLocations locations:
   }
 ```
 
+## Notification interaction
+To open the related content when user clicks on the Notification you have to implement the following logic in the AppDelegate´s **userNotificationCenter(center:, didReceive response:, withCompletionHandler completionHandler)** function. The contentId will be send in the response´s **userInfo** Dictionary with the key "content-id".
+
+```swift
+func userNotificationCenter(_ center: UNUserNotificationCenter,
+                              didReceive response: UNNotificationResponse,
+                              withCompletionHandler completionHandler: @escaping () -> Void) {
+   let userInfo = response.notification.request.content.userInfo
+   let contentIdKey = "content-id"
+   if let contentId = userInfo[contentIdKey] {
+      print("content id: ", contentId)
+      
+      let controller = YourContentViewController(nibName: "YourContentViewController", bundle: Bundle.main)
+      controller.contentId = contentId as! String
+      
+      let navigationController = self.window?.rootViewController as! UINavigationController
+      navigationController.pushViewController(controller, animated: true)
+   }
+   completionHandler()
+}
+```
+
 ## Related Topics
 * [iBeacons](https://github.com/xamoom/xamoom-ios-sdk/wiki/iBeacons)
 * [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/ios/client)
