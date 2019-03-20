@@ -25,7 +25,7 @@ locationHelper?.startLocationUpdateing()
 
 After starting the user location monitoring and the beacon ranging you have to implement a NotificationCenter observer for handling ranged beacons. There are multiple observers that can be triggered.
 
-### LOCATION_UPDATE
+#### LOCATION_UPDATE
 This Observer triggers when a new user location is detected.
 
 ```swift 
@@ -40,7 +40,7 @@ func didUpdateLocation(notification: NSNotification) {
 }
 ```
 
-### BEACON_ENTER
+#### BEACON_ENTER
 This Observer triggers when the user enters a new CLRegion.
 
 ```swift
@@ -55,7 +55,7 @@ func didEnterRegion(notification: NSNotification) {
 }
 ```
 
-### BEACON_EXIT
+#### BEACON_EXIT
 This Observer triggers when the user leaves a CLRegion.
 
 ```swift
@@ -70,7 +70,7 @@ func didExitRegion(notification: NSNotification) {
 }
 ```
 
-### BEACON_RANGE
+#### BEACON_RANGE
 This Observer triggers when beacons are ranged.
 
 ```swift
@@ -89,7 +89,7 @@ func didRangeBeacons(notification: Notification) {
 }
 ```
 
-### BEACON_CONTENTS
+#### BEACON_CONTENTS
 This Observer triggers when beacons are ranged and contents for the beacons minor IDs are connected.
 
 ```swift
@@ -104,6 +104,13 @@ func didRangeBeaconContents(notification: Notification) {
       let beaconContents = userInfo[XAMOOM_CONTENTS_KEY] as! [XMMContent]
     }
 }
+```
+
+### Avoid same Beacons
+To avoid issues when ranging beacons, because you monitored the same beacon again or multiple times set the LocationHelpers **filterSameBeaconScans** property to true. So the Observer only triggers if the ranged beacons are not the same than before.
+
+```swift 
+locationHelper?.filterSameBeaconScans = true
 ```
 
 ## Next Step
