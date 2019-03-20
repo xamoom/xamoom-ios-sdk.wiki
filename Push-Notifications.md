@@ -1,17 +1,65 @@
 In this topic you will learn how to handle Push Notification, register a device for GeoPush and how to handle GeoPush.
 
 With our push notification service you can either send a notification to every user, or just a selected group of users who are in a certain radius around a point.
-To handle them in your app, you have to implement [Fire Base Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/ios/client) and register your app for [APN](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
+To handle them in your app, you have to implement our PushHelper class. This class handles the FCM token registration and the received message for you. The only thing you have to do, is to implement your Google-Service.plist file like described [here](https://firebase.google.com/docs/cloud-messaging/ios/client) and register your app for [APN](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
 
-When you successfully set up Firebase in your project and registered your app for APN, you just have to register the device on our backend. This is done using the **pushDevice()** function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h).
+## Setup
 
-# Implementation
+First of all you have to create your PushHelper instance in AppDelegates didFinishLaunchingWithOptions.
 
+```swift
+let helper = PushHelper.init(api: ApiHelper.shared.api)
+```
+
+The PushHelper class handles the FirebaseMessagingDelegate and the UNUserNotificationCenterDelegate functions for you. To use this delegates implement them like this.
+
+```swift
+Messaging.messaging().delegate = helper?.messagingDelegate
+if #available(iOS 10.0, *) {
+   // For iOS 10 display notification (sent via APNS)
+   let center = UNUserNotificationCenter.current()
+   center.delegate = helper?.notificationDelegate
+   center.requestAuthorization(options: [.alert, .badge, .sound]) { (granted, error) in
+      let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
+      UNUserNotificationCenter.current().requestAuthorization(
+        options: authOptions,
+        completionHandler: {_, _ in })
+} else {
+   let settings: UIUserNotificationSettings =
+        UIUserNotificationSettings(types: [.alert, .badge, .sound], categories: nil)
+   application.registerUserNotificationSettings(settings)
+   application.registerForRemoteNotifications()
+}
+```
+
+## Notification interaction
+The PushHelper class do all the FirebaseMessaging and the UNUserNotificationCenterMessaging work for you. The only thing you have to manage for your own is, what the app should do when a user taps on a notification. For this implement a NotificationCenter Observer like this.
+
+```swift
+NotificationCenter.default.addObserver(self, selector: #selector(openContent(notification:)),
+                                       name: NSNotification.Name.init(XAMOOM_NOTIFICATION_RECEIVE),
+                                       object: nil)
+```
+
+The Observer get post to the NotificationCenter when the **userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)(void))completionHandler** function in PushHelper gets called.
+
+To react to the Observer add the selector function like this.
+```swift
+@objc func openContent(notification: NSNotification) {
+   if let contentId = notification.userInfo?["content-id"] as? String {
+      let controller = ContentViewController(nibName: "ContentViewController", bundle: Bundle.main)
+      controller.contentId = contentId
+      controller.isBeacon = false
+      controller.hidesBottomBarWhenPushed = true
+      self.navigationController.pushViewController(controller, animated: true)
+   }
+}
+```
+
+## PushDevice
 For using Push you have to store your FCM token in our [XMMSimpleStorage](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMSimpleStorage.m), this class stores the token in the UserDefaults. This is required, because the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) class will load the token and the current user location from XMMSimpleStorage. If one of them is nil, the call will not be send to the backend and the device will not be registered for Push.
+Every time the FCM token is refreshing, the PushHelper class updates the FCM token, but at one part of the code you have to do this for your own.
 
-Every time the FCM token is refreshing or the user changes the location, you have to call the **pushDevice()** function. So you will update the current device with a new token or the new user location.
-
-### FCM token
 In AppDelegate's didRegisterForRemoteNotificationsWithDeviceToken function, you have to save the FCM token like this.
 
 ```swift
@@ -29,42 +77,11 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
   }
 ```
 
-## User location
+After receiving a new token you have to call [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) class for updating the users device in the system.
 
-Finally store the current user location to XMMSimpleStorage and also call the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h). The best place to add this logic is in CLLocationManagerDelegates didUpdateLocations function.
+### User location
 
-```swift
-func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-    if let location = locations.first {
-      let dic = ["lat" : location.coordinate.latitude,
-                 "lon" : location.coordinate.longitude]
-      XMMSimpleStorage().saveLocation(dic)
-      api.pushDevice()
-    }
-  }
-```
-
-## Notification interaction
-To open the related content when user clicks on the Notification you have to implement the following logic in the AppDelegate´s **userNotificationCenter(center:, didReceive response:, withCompletionHandler completionHandler)** function. The contentId will be send in the response´s **userInfo** Dictionary with the key "content-id".
-
-```swift
-func userNotificationCenter(_ center: UNUserNotificationCenter,
-                              didReceive response: UNNotificationResponse,
-                              withCompletionHandler completionHandler: @escaping () -> Void) {
-   let userInfo = response.notification.request.content.userInfo
-   let contentIdKey = "content-id"
-   if let contentId = userInfo[contentIdKey] {
-      print("content id: ", contentId)
-      
-      let controller = YourContentViewController(nibName: "YourContentViewController", bundle: Bundle.main)
-      controller.contentId = contentId as! String
-      
-      let navigationController = self.window?.rootViewController as! UINavigationController
-      navigationController.pushViewController(controller, animated: true)
-   }
-   completionHandler()
-}
-```
+The LocationHelper class of our SDK handles the user location change for you. Here you can find [how to use](https://github.com/xamoom/xamoom-ios-sdk/wiki/iBeacons#usage) this class.
 
 ## Related Topics
 * [iBeacons](https://github.com/xamoom/xamoom-ios-sdk/wiki/iBeacons)
