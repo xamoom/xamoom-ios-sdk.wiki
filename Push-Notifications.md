@@ -1,7 +1,7 @@
 In this topic you will learn how to handle Push Notification, register a device for GeoPush and how to handle GeoPush.
 
 With our push notification service you can either send a notification to every user, or just a selected group of users who are in a certain radius around a point.
-To handle them in your app, you have to implement our PushHelper class. This class handles the FCM token registration and the received message for you. You just have to implement the Google-Service.plist file like described [here](https://firebase.google.com/docs/cloud-messaging/ios/client) and register your app for [APN](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
+To handle them in your app, you have to implement our PushHelper class. This class handles the FCM token registration and the received message for you. You just have to implement the **Google-Service.plist** file like described [here](https://firebase.google.com/docs/cloud-messaging/ios/client) and register your app for [APN](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
 
 ## Setup
 
