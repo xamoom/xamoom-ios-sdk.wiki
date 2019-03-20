@@ -113,5 +113,19 @@ To avoid issues when ranging beacons, because you monitored the same beacon agai
 locationHelper?.filterSameBeaconScans = true
 ```
 
+### Background Location Updates
+You are also able to update the user location when the users device is in background mode. For this read [Handling Location Events in the Background](https://developer.apple.com/documentation/corelocation/getting_the_user_s_location/handling_location_events_in_the_background?language=objc) in the Apple Developer Documentation.
+
+After your app is enabled for background location changes you have to implement following lines in your AppDelegates didFinishLaunchingWithOptions.
+
+```swift
+if let keys = launchOptions?.keys {
+   if keys.contains(.location) {
+      locationHelper?.stopLocationUpdating()
+      locationHelper?.startLocationUpdateing()
+   }
+}
+```
+
 ## Next Step
 * [Show Beacon Notifications](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-Beacon-Notification) 
