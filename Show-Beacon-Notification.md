@@ -1,12 +1,10 @@
 When successfully completed the [iBeacon]() setup, you can now display a beacon notification. This notifications will be shown in fore and background when a user is nearby a beacon.
 
-# Implementation 
-
-There are a few steps to do, till you first notification can be shown. 
 
 ## 1. NotificationCenter observer
 
-As mentioned you have to add observers to show notifications. Add this NotificationCenter observers in your AppDelegate.
+To show a Notification for a ranged Beacon, you should implement the NotificationCenter observer for BEACON_RANGE
+in your AppDelegate. Every time a new Beacon is ranged this Observer will be triggered and a new Notification can be send.
 
 ```swift
 NotificationCenter.default.addObserver(self, selector: #selector(didRangeBeacons(notification:)),
@@ -19,7 +17,7 @@ NotificationCenter.default.addObserver(self, selector: #selector(didExitRegion(n
 
 ## 2. Show a notification 
 
-To show a Notification to a user, the best place to do this is in the selector function of the BEACON_RANGE Observer. In this function you should put the first element of the posted content array. 
+In the Observers selector function you receive a Notification object. To get all loaded content items check the notifications userInfo dictionary for XAMOOM_CONTENTS_KEY. Now put the first element in this Array and show the content related information as LocalNotification.
 
 ```swift
 @objc func didRangeBeacons(notification: Notification) {
@@ -36,7 +34,7 @@ To show a Notification to a user, the best place to do this is in the selector f
 ```
 
 ## 3. Remove Notifications
-To remove all old Notification, use the selector function of the BEACON_EXIT Observer.
+To remove all old Notifications and the badge, use the selector function of the BEACON_EXIT Observer.
 
 ```swift  
 @objc func didExitBeaconRegion(notification: Notification) {
