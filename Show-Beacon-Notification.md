@@ -1,10 +1,9 @@
-When successfully completed the [iBeacon]() setup, you can now display a beacon notification. This notifications will be shown in fore and background when a user is nearby a beacon.
+When successfully completed the [iBeacon](https://github.com/xamoom/xamoom-ios-sdk/wiki/iBeacons) setup, you can now display a beacon notification. This notifications will be shown in fore and background when a user is nearby a beacon.
 
 
 ## 1. NotificationCenter observer
 
-To show a Notification for a ranged Beacon, you should implement the NotificationCenter observer for BEACON_RANGE
-in your AppDelegate. Every time a new Beacon is ranged this Observer will be triggered and a new Notification can be send.
+To show a Notification for a ranged Beacon, you should implement the NotificationCenter observer for **BEACON_RANGE** in your AppDelegate. Every time a new Beacon is ranged this Observer will be triggered and a new Notification can be send.
 
 ```swift
 NotificationCenter.default.addObserver(self, selector: #selector(didRangeBeacons(notification:)),
@@ -17,7 +16,7 @@ NotificationCenter.default.addObserver(self, selector: #selector(didExitRegion(n
 
 ## 2. Show a notification 
 
-In the Observers selector function you receive a Notification object. To get all loaded content items check the notifications userInfo dictionary for XAMOOM_CONTENTS_KEY. Now put the first element in this Array and show the content related information as LocalNotification.
+In the Observers selector function you receive a Notification object. To get all loaded content items check the notifications userInfo dictionary for **XAMOOM_CONTENTS_KEY**. Now put the first element in this Array and show the content related information as LocalNotification.
 
 ```swift
 @objc func didRangeBeacons(notification: Notification) {
@@ -34,7 +33,7 @@ In the Observers selector function you receive a Notification object. To get all
 ```
 
 ## 3. Remove Notifications
-To remove all old Notifications and the badge, use the selector function of the BEACON_EXIT Observer.
+To remove all old Notifications and the badge, use the selector function of the **BEACON_EXIT** Observer.
 
 ```swift  
 @objc func didExitBeaconRegion(notification: Notification) {
