@@ -1,17 +1,17 @@
 In this topic you will learn how to handle Push Notification, register a device for GeoPush and how to handle GeoPush.
 
 With our push notification service you can either send a notification to every user, or just a selected group of users who are in a certain radius around a point.
-To handle them in your app, you have to implement our PushHelper class. This class handles the FCM token registration and the received message for you. The only thing you have to do, is to implement your Google-Service.plist file like described [here](https://firebase.google.com/docs/cloud-messaging/ios/client) and register your app for [APN](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
+To handle them in your app, you have to implement our PushHelper class. This class handles the FCM token registration and the received message for you. You just have to implement the Google-Service.plist file like described [here](https://firebase.google.com/docs/cloud-messaging/ios/client) and register your app for [APN](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns).
 
 ## Setup
 
-First of all you have to create your PushHelper instance in AppDelegates didFinishLaunchingWithOptions.
+First of all you have to create your PushHelper instance in AppDelegates **didFinishLaunchingWithOptions**.
 
 ```swift
 let helper = PushHelper.init(api: ApiHelper.shared.api)
 ```
 
-The PushHelper class handles the FirebaseMessagingDelegate and the UNUserNotificationCenterDelegate functions for you. To use this delegates implement them like this.
+The PushHelper class handles the FirebaseMessagingDelegate and the UNUserNotificationCenterDelegate for you. To use these delegates set them in your AppDelegate like this.
 
 ```swift
 Messaging.messaging().delegate = helper?.messagingDelegate
@@ -33,18 +33,13 @@ if #available(iOS 10.0, *) {
 ```
 
 ## Notification interaction
-The PushHelper class do all the FirebaseMessaging and the UNUserNotificationCenterMessaging work for you. The only thing you have to manage for your own is, what the app should do when a user taps on a notification. For this implement a NotificationCenter Observer like this.
+The PushHelper class managing the FCM delegate functions and the UNUserNotificationCenterDeleagte functions for you. To trigger a Notification tap, you have to implement the NotificationCenter observer for XAMOOM_NOTIFICATION_RECEIVE in your AppDelegate.
 
 ```swift
 NotificationCenter.default.addObserver(self, selector: #selector(openContent(notification:)),
                                        name: NSNotification.Name.init(XAMOOM_NOTIFICATION_RECEIVE),
                                        object: nil)
-```
 
-The Observer get post to the NotificationCenter when the **userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)(void))completionHandler** function in PushHelper gets called.
-
-To react to the Observer add the selector function like this.
-```swift
 @objc func openContent(notification: NSNotification) {
    if let contentId = notification.userInfo?["content-id"] as? String {
       let controller = ContentViewController(nibName: "ContentViewController", bundle: Bundle.main)
@@ -56,11 +51,15 @@ To react to the Observer add the selector function like this.
 }
 ```
 
+The Observer post to the NotificationCenter when the **userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)(void))completionHandler** function in PushHelper triggers.
+
+To react to the Observer add the selector function like this.
+
 ## PushDevice
-For using Push you have to store your FCM token in our [XMMSimpleStorage](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMSimpleStorage.m), this class stores the token in the UserDefaults. This is required, because the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) class will load the token and the current user location from XMMSimpleStorage. If one of them is nil, the call will not be send to the backend and the device will not be registered for Push.
+For using Push you have to store your FCM token in our [XMMSimpleStorage](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMSimpleStorage.m), to store the token in the UserDefaults. This is required, because the [pushDevice](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L703) function of [XMMEnduserApi](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.h) class will load the token and the last user location from XMMSimpleStorage. If one of them is nil, the call will not be send to the backend and the device will not be registered for Push.
 Every time the FCM token is refreshing, the PushHelper class updates the FCM token, but at one part of the code you have to do this for your own.
 
-In AppDelegate's didRegisterForRemoteNotificationsWithDeviceToken function, you have to save the FCM token like this.
+In AppDelegate's **application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data)** function, you have to save the FCM token like this.
 
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken:   Data) {
