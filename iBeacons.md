@@ -3,79 +3,108 @@ When you start working with iBeacons, first check if all required Beacon informa
 For Monitoring & Ranging iBeacons you need [CLLocationManager](https://developer.apple.com/documentation/corelocation/cllocationmanager), [CLLocation](https://developer.apple.com/documentation/corelocation/cllocation) and [CLBeaconRegion](https://developer.apple.com/documentation/corelocation/clbeaconregion). Also check [Apple Programming Guide for Location & Maps](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/RegionMonitoring/RegionMonitoring.html#//apple_ref/doc/uid/TP40009497-CH9-SW1).
 
 # Setup
+The SDK handles the Beacon and the user location logic in the LocationHelper class automatically class for you. For using the LocationHelper class, create a helper class like this.
 
-For working with iBeacons the current user location and a CLBeaconRegion setup is needed. 
+```swift
+class Helper: NSObject {
+   static let shared = Helper()
+   let locationHelper: LocationHelper = LocationHelper(beaconRegion: BEACON_UUID, beaconMajor: BEACON_MAJOR, beaconIdentifier: BEACON_IDENTIFIER, api: XMMEnduserApi(apiKey: "ApiKey"))
+}
+```
 
-## CLBeaconRegion
+In the constructor of LocationHelper enter your Beacon related informations and also a XMMEnduserapi. This is required because LocationHelper starts downloading contents if beacons are ranged. 
 
-For getting notified when a user enters or exits a beacon region, you have to setup a CLBeaconRegion and set some parameters.
+## Usage
+
+To start ranging for beacons and start monitoring the users location implement the following lines in your AppDelegates applicationWillEnterForeground function like this.
+
+```swift
+let locationHelper = Helper.shared.locationHelper
+locationHelper?.startLocationUpdateing()
+```
+
+After starting the user location monitoring and the beacon ranging you have to implement a NotificationCenter observer for handling ranged beacons. There are multiple observers that can be triggered.
+
+### LOCATION_UPDATE
+This Observer triggers when a new user location is detected.
 
 ```swift 
-let beaconRegion = CLBeaconRegion()
-beaconRegion = CLBeaconRegion(proximityUUID: "BEACON_UUID",
-                                  major: CLBeaconMajorValue(MAJOR_BEACON),
-                                  identifier: "YOUR_BEACON_IDENTIFIER")
-beaconRegion.notifyOnEntry = true     // If true the delegate will be notified via locationManager:didEnterRegion: when the user enters the region.
-beaconRegion.notifyOnExit = true      // If true the delegate will be notified via locationManager:didEnterRegion: when the user enters the region.
+NotificationCenter.default.addObserver(self, selector: #selector(didUpdateLocation(notification:)),
+                   name: NSNotification.Name(rawValue: LOCATION_UPDATE),
+                   object: nil)
+
+...
+
+func didUpdateLocation(notification: NSNotification) {
+   let userLocation = notification.userInfo?["location"] as? CLLocation
+}
 ```
 
-## User Location
-
-Do not forget to add NSLocationAlwaysAndWhenInUseUsageDescription and NSLocationWhenInUseUsageDescription to your Info.plist file. Without these informations you are not allowed to use any location based function. Read in Apples [Requesting Always Authorization](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/requesting_always_authorization) guidelines.
-To get the current user location, first you have to define CLLocationManager with your own settings.
+### BEACON_ENTER
+This Observer triggers when the user enters a new CLRegion.
 
 ```swift
-let locationManager = CLLocationManager()
-locationManager.delegate = self
+NotificationCenter.default.addObserver(self, selector: #selector(didEnterRegion(notification:)),
+                   name: NSNotification.Name(rawValue: BEACON_ENTER),
+                   object: nil)
+
+...
+
+func didEnterRegion(notification: NSNotification) {
+   let region = notification.userInfo?["region"] as? CLRegion
+}
+```
+
+### BEACON_EXIT
+This Observer triggers when the user leaves a CLRegion.
+
+```swift
+NotificationCenter.default.addObserver(self, selector: #selector(didExitRegion(notification:)),
+                   name: NSNotification.Name(rawValue: BEACON_EXIT),
+                   object: nil)
+
+...
+
+func didExitRegion(notification: NSNotification) {
+   let region = notification.userInfo?["region"] as? CLRegion
+}
+```
+
+### BEACON_RANGE
+This Observer triggers when beacons are ranged.
+
+```swift
+NotificationCenter.default.addObserver(self, selector: #selector(didRangeBeacons(notification:)),
+                   name: NSNotification.Name(rawValue: BEACON_RANGE),
+                   object: nil)
+
+...
+
+func didRangeBeacons(notification: Notification) {
+   var beacons: [CLBeacon] = []
     
-locationManager.distanceFilter = yourDistance
-locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters    
-locationManager.requestAlwaysAuthorization()
-```
-
-To get the locationManager to work properly, you have to set the region for which the CLLocationManager should monitor and range beacons.
-
-```swift
-locationManager.startMonitoring(for: beaconRegion)
-locationManager.startRangingBeacons(in: beaconRegion)
-```
-
-## CLLocationManagerDelegate
-
-To handle Beacons as a user is moving, implement CLLocationManagerDelegate functions.
-
-```swift
-func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-   // Called when CLLocationManager updates user location.
-}
-  
-func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
-   print("didEnterRegion")
-   // Called when when the user enters a monitored region
-   locationManager.startRangingBeacons(in: beaconRegion!)
-}
-  
-func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
-   print("didExitRegion")
-   // Called when the user exits a monitored region.
-   locationManager.stopRangingBeacons(in: beaconRegion!)
-}
-  
-func locationManager(_ manager: CLLocationManager, didRangeBeacons beacons: [CLBeacon], in region: CLBeaconRegion) {
-   if firstTimeStart {   // If app starts for the first time, check if beacons were found.
-      firstTimeStart = false
-     
-      if beacons.count == 0 {
-         if let beaconRegion = beaconRegion {
-            // If no beacons were found and beaconRegion is not null stop ranging for beacons
-            locationManager.stopRangingBeacons(in: beaconRegion)
-         }
-      }
+   if let items = notification.userInfo?[XAMOOM_BEACONS_KEY] {
+      beacons = items as! [CLBeacon]
    }
 }
 ```
 
-For a more detailed implementation guide, check the [LocationHelper](https://github.com/xamoom/xamoom-demo/blob/master/XamoomDemo/Helper/LocationHelper.swift) of our [Demo App](https://github.com/xamoom/xamoom-demo).
+### BEACON_CONTENTS
+This Observer triggers when beacons are ranged and contents for the beacons minor IDs are connected.
+
+```swift
+NotificationCenter.default.addObserver(self, selector: #selector(didRangeBeaconContents(notification:)),
+                   name: NSNotification.Name(rawValue: BEACON_CONTENTS),
+                   object: nil)
+
+...
+
+func didRangeBeaconContents(notification: Notification) {
+   if let userInfo = notification.userInfo {
+      let beaconContents = userInfo[XAMOOM_CONTENTS_KEY] as! [XMMContent]
+    }
+}
+```
 
 ## Next Step
 * [Show Beacon Notifications](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-Beacon-Notification) 
