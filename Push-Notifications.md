@@ -33,7 +33,7 @@ if #available(iOS 10.0, *) {
 ```
 
 ## Notification interaction
-The PushHelper class managing the FCM delegate functions and the UNUserNotificationCenterDeleagte functions for you. To trigger a Notification tap, you have to implement the NotificationCenter observer for XAMOOM_NOTIFICATION_RECEIVE in your AppDelegate.
+The PushHelper class managing the FCM delegate functions and the UNUserNotificationCenterDeleagte functions for you. To trigger a Notification tap, you have to implement the NotificationCenter observer for **XAMOOM_NOTIFICATION_RECEIVE** in your AppDelegate.
 
 ```swift
 NotificationCenter.default.addObserver(self, selector: #selector(openContent(notification:)),
@@ -51,7 +51,7 @@ NotificationCenter.default.addObserver(self, selector: #selector(openContent(not
 }
 ```
 
-The Observer post to the NotificationCenter when the **userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)(void))completionHandler** function in PushHelper triggers.
+The Observer post to the NotificationCenter when the **userNotificationCenter:(UNUserNotificationCenter )center didReceiveNotificationResponse:(UNNotificationResponse )response withCompletionHandler:(void (^)(void))completionHandler** function in PushHelper triggers.
 
 To react to the Observer add the selector function like this.
 
