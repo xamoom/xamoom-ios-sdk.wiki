@@ -137,5 +137,9 @@ api.contentRecommendations(completion: { (contents, hasMore, cursor, error) in
 
 This call will at most return 10 items and paging as well as sorting is ignored, since it is sorted by how likely it is that this user is interested in a certain item.
 
+## Password Protection
+
+It is also possible to set a password for a page in our CMS. To handle this case, we extended the completionBlocks for some XMMEnduserApi calls. They are now containing a Content, an Error and a BOOL flag. For a more detailed description how the password handling works, read in the [Password Protection](https://github.com/xamoom/xamoom-ios-sdk/wiki/Password-Protection) page.
+
 ## Next Step
 * [Show Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-pages)
