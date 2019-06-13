@@ -13,7 +13,7 @@ This is currently only used to specify if the call should write statistics or no
 Will return the content item with the given Id.
 
 ```swift
-api.content(withID: "contentId", completion: { (content, error) in
+api.content(withID: "contentId", password: "password", completion: { (content, error, passwordRequired) in
    if let error = error {
       print("Error \(error)")
    } else if let content = content {
@@ -27,7 +27,7 @@ api.content(withID: "contentId", completion: { (content, error) in
 Another way to get a content is to call the contentWithLocationIdentifier function of XMMEnduserApi. You will call this function after scanning a QR code or a NFC Tag. How to get the location identifier in this two cases, is described [here](https://github.com/xamoom/xamoom.github.io/wiki/Core-Concepts#access-interfaces-markers-spots--how-to-find-the-right-content)
 
 ```swift
-api.content(withLocationIdentifier: "location-identifier", completion: { (content, error) in
+api.content(withLocationIdentifier: "location-identifier", password: "password", completion: { (content, error, passwordRequired) in
 if let error = error {
       print("Error \(error)")
    } else if let content = content {
@@ -41,7 +41,7 @@ if let error = error {
 One SDK function is to load a content for a ranged beacon. All you need is your beacon's MAJOR ID and the MINOR ID. 
 
 ```swift
-api.content(withBeaconMajor: 0, minor: 0, completion: { (content, error) in
+api.content(withBeaconMajor: 0, minor: 0, completion: { (content, error, passwordRequired) in
 if let error = error {
       print("Error \(error)")
    } else if let content = content {
