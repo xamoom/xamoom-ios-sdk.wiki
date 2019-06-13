@@ -92,7 +92,11 @@ contentBlocks.style = self.style;
 ## Enable Playstore links
                            
 Per default we hide Windows and Playstore app links. To display them just set **showAllStoreLinks** to true
-                           
+
+## Open URLs in your app
+
+We also implemented the functionality for open urls with a given scheme in a WebView without leaving the app. For this follow [this](https://github.com/xamoom/xamoom-ios-sdk/wiki/Open-URLs-without-leaving-the-app) guidelines.
+
 ```swift
 self.contentBlocks.showAllStoreLinks = true;
 ```
