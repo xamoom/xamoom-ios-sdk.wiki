@@ -1,7 +1,9 @@
 Since SDK version 3.11.2 it is possible to open URLs with a given scheme in a [WebViewController](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/Web/XMMWebViewController.h) without leaving the app. This Controller just opens the URL and do no styling or handling of the loaded content.
 
+This URL handling logic only works for [LinkBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock4TableViewCell.m#L137) and [ImageBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock3TableViewCell.m#L216).
+
 ## Usage
-For using this functionality you have to set the URL scheme parameter as [String] and also the NavigationController parameter of XMMContentBlocks class. 
+For using this functionality you have to set the URL scheme parameter as [String] and also the NavigationController parameter of [XMMContentBlocks](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/ContentBlocks/XMMContentBlocks.m#L305) class. 
 
 ```swift
 let contentBlocks = XMMContentBlocks(tableView: tableView,
