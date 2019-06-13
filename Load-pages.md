@@ -143,3 +143,4 @@ It is also possible to set a password for a page in our CMS. To handle this case
 
 ## Next Step
 * [Show Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Show-pages)
+* [Password Protection](https://github.com/xamoom/xamoom-ios-sdk/wiki/Password-Protection)
