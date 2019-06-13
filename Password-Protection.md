@@ -1,6 +1,12 @@
 Since SDK version 3.11.2 it is possible to handle password protected pages with XMMEnduserApi calls. To use password protection, you have to set one for a specific page in the CMS. 
 The password logic works automatically when loading a page with an **ID** or with a **locationIdentifier**. To send the password with the page request we extended these calls with the optional "password" field. 
 
+## XMMEnduserApi functions
+As mentioned all functions handles the password protection for their own, when loading a single page per ID or locationIdentifier. 
+
+* [Page per ID](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L139)
+* [Page per locationIdentifier](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/XMMEnduserApi.m#L251)
+
 ## Usage
 First of all you should request every content with **nil** as password, because if there was a password set, the completion's third parameter will return true.
 
