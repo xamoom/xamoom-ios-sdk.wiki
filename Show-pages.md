@@ -100,6 +100,19 @@ self.contentBlocks.showAllStoreLinks = true;
 ## Open URLs in your app
 
 We also implemented the functionality for open urls with a given scheme in a WebView without leaving the app. For this follow [this](https://github.com/xamoom/xamoom-ios-sdk/wiki/Open-URLs-without-leaving-the-app) guidelines.
+
+## Apple Maps Navigation type
+
+You are also able to set the navigation type for Apple Maps. Apple Maps will automatically be opened when clicking on the "Navigation" Button in [XMMMapOverlyView](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/ContentBlocks/MapViews/XMMMapOverlayView.m#L85). For setting the navigation type following line is required.
+
+```swift
+self.contentBlocks.navigationType = 0 
+```
+
+Following navigation types are available:
+* Walking = 0
+* Driving = 1
+* Transit = 2
                            
 ## Change the fontSize
 
