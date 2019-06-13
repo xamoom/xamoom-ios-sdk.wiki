@@ -11,6 +11,7 @@ To develop with our SDK, you should read the following topics you are interested
 * [Getting Started](https://github.com/xamoom/xamoom-ios-sdk/wiki/Getting-started)
 * [API Calls](https://github.com/xamoom/xamoom-ios-sdk/wiki/API-Calls)
 * [Working with Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-pages)
+  * [Custom ContentBlock Appearance](https://github.com/xamoom/xamoom-ios-sdk/wiki/ContentBlock-Cell-Appereance)
   * [ContentBlock Customizing](https://github.com/xamoom/xamoom-ios-sdk/wiki/Customize-XMMContentBlocks-cell)
   * [Password Protection](https://github.com/xamoom/xamoom-ios-sdk/wiki/Password-Protection)
 * [Working with Spots](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-spots)
