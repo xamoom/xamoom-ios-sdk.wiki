@@ -2,7 +2,7 @@ When using our SDK, it is also possible to customize the ContentBlockCells witho
 
 ## Usage
 
-You can customize the SDK´s AudioBlock, LinkBlock, Ebook, DownloadBlock and MapDetailView. For this implement following code to AppDelegate´s **didFinishLaunchingWithOptions** function.
+You can customize the SDK´s [AudioBlock](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock1TableViewCell.h#L38), [LinkBlock](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock4TableViewCell.h#L27), [Ebook](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock5TableViewCell.h#L28), [DownloadBlock](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/Blocks/XMMContentBlock8TableViewCell.h#L28) and [MapDetailView](https://github.com/xamoom/xamoom-ios-sdk/blob/master/XamoomSDK/Classes/ContentBlocks/MapViews/XMMMapOverlayView.h#L22). For this implement following code to AppDelegate´s **didFinishLaunchingWithOptions** function.
 
 ```swift
     let backgroundColor = UIColor.black
