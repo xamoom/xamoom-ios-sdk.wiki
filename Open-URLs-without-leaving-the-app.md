@@ -1,4 +1,4 @@
-Since SDK version 3.11.2 it is possible to open URLs with a given scheme in a WebViewController without leaving the app. This Controller just opens the URL and do no styling or handling of the loaded content.
+Since SDK version 3.11.2 it is possible to open URLs with a given scheme in a [WebViewController](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/Web/XMMWebViewController.h) without leaving the app. This Controller just opens the URL and do no styling or handling of the loaded content.
 
 ## Usage
 For using this functionality you have to set the URL scheme parameter as [String] and also the NavigationController parameter of XMMContentBlocks class. 
@@ -17,7 +17,7 @@ Note: Like in this example, https://www.apple.com and https://developer.apple.co
 
 ## Customizing XMMWebViewController
 
-Per default the XMMWebViewControllers navigation bar tint color is white and no "Back" Title is set. To change the NavigationBar color implement following code line.
+Per default the XMMWebViewControllers [navigation bar tint color](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/Web/XMMWebViewController.m#L20) is white and [no topItem title](https://github.com/xamoom/xamoom-ios-sdk/blob/develop/XamoomSDK/Classes/Web/XMMWebViewController.m#L30) is set. To change the NavigationBar color implement following code line.
 
 ```swift
     contentBlocks?.webViewNavigationBarTintColor = UIColor.red
