@@ -10,10 +10,10 @@ This is currently only used to specify if the call should write statistics or no
 
 # Content by id
 
-Will return the content item with the given Id.
+Will return the content item with the given Id. Since SDK version 3.11.2 you are able to set a password for password protected contents. The password field in this call is optional and can be nil.
 
 ```swift
-api.content(withID: "contentId", password: "password", completion: { (content, error, passwordRequired) in
+api.content(withID: "contentId", password: nil, completion: { (content, error, passwordRequired) in
    if let error = error {
       print("Error \(error)")
    } else if let content = content {
@@ -24,10 +24,10 @@ api.content(withID: "contentId", password: "password", completion: { (content, e
 
 # Content by location identifier
 
-Another way to get a content is to call the contentWithLocationIdentifier function of XMMEnduserApi. You will call this function after scanning a QR code or a NFC Tag. How to get the location identifier in this two cases, is described [here](https://github.com/xamoom/xamoom.github.io/wiki/Core-Concepts#access-interfaces-markers-spots--how-to-find-the-right-content)
+Another way to get a content is to call the contentWithLocationIdentifier function of XMMEnduserApi. You will call this function after scanning a QR code or a NFC Tag. How to get the location identifier in this two cases, is described [here](https://github.com/xamoom/xamoom.github.io/wiki/Core-Concepts#access-interfaces-markers-spots--how-to-find-the-right-content). Since SDK version 3.11.2 you are able to set a password for password protected contents. The password field in this call is optional and can be nil.
 
 ```swift
-api.content(withLocationIdentifier: "location-identifier", password: "password", completion: { (content, error, passwordRequired) in
+api.content(withLocationIdentifier: "location-identifier", password: nil, completion: { (content, error, passwordRequired) in
 if let error = error {
       print("Error \(error)")
    } else if let content = content {
