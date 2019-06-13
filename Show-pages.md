@@ -113,6 +113,8 @@ Following navigation types are available:
 * Walking = 0
 * Driving = 1
 * Transit = 2
+
+The default navigation type is Walking.
                            
 ## Change the fontSize
 
