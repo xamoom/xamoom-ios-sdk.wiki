@@ -115,6 +115,15 @@ Following navigation types are available:
 * Transit = 2
 
 The default navigation type is Walking.
+
+## Mapbox Style
+Since we are using Mapbox for displaying our Spots, it is also possible to set your custom Mapbox Style. For this you only have to set this string like this.
+
+```swift
+contentBlocks.mapboxStyle = URL(string: "your-style-srting")
+```
+
+The default mapbox style, when you are not defining your custom style is MAPBOX_STREETS.
                            
 ## Change the fontSize
 
