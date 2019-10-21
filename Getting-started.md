@@ -3,7 +3,7 @@ Here you will learn how to setup the xamoom SDK and how to work with [XMMEnduser
 ## Installation
 
 ```swift
-pod 'XamoomSDK', '~> 3.11.5'
+pod 'XamoomSDK', '~> 3.11.15'
 ```
 
 Since XamoomSDK version 3.11.0 there might be an issue with your AppIcon. For a more detailed description why your AppIcon could be gone, please check [this](https://github.com/CocoaPods/CocoaPods/issues/7003).
@@ -14,7 +14,7 @@ To avoid that CocoaPods issue, implement the following code lines in your Podfil
 
 target 'Your-target' do
 
-  pod 'XamoomSDK', '~> 3.11.5'
+  pod 'XamoomSDK', '~> 3.11.15'
 
   ...
 end
