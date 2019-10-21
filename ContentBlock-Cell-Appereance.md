@@ -63,10 +63,18 @@ You can customize the SDK´s [AudioBlock](https://github.com/xamoom/xamoom-ios-s
     XMMContentBlock8TableViewCell.appearance().calendarTintColor = tintColor
     XMMContentBlock8TableViewCell.appearance().contactColor = backgroundColor
     XMMContentBlock8TableViewCell.appearance().contactTintColor = tintColor
+    XMMContentBlock8TableViewCell.appearance().gpxColor = backgroundColor
+    XMMContentBlock8TableViewCell.appearance().gpxTintColor = tintColor
     
     //MapDetailView
     XMMMapOverlayView.appearance().buttonBackgroundColor = backgroundColor
     XMMMapOverlayView.appearance().buttonTextColor = tintColor
+
+    // Time & Location
+    XMMContentBlockEventTableViewCell.appearance().calendarColor = backgroundColor
+    XMMContentBlockEventTableViewCell.appearance().calendarTintColor = tintColor
+    XMMContentBlockEventTableViewCell.appearance().navigationColor = backgroundColor
+    XMMContentBlockEventTableViewCell.appearance().navigationTintColor = tintColor
 ```
 
  
