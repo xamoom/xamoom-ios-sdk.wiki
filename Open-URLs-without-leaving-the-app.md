@@ -26,3 +26,7 @@ contentBlocks?.webViewNavigationBarTintColor = UIColor.red
 ```
 
 To set a title for the back button item you have to implement a string in your Localizable.strings files with "webviewcontroller.back" as key. Otherwise no title will be set.
+
+##  http
+
+Since SDK version 3.11.15, all urls starting with **http** will be replaced by **https** urls.
