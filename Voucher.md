@@ -5,7 +5,7 @@ A content can be marked as a voucher, and can have n redeem codes. Every clientI
 
 # Status
 
-use the method voucherStatusWithContendID to check if voucher is redeemable by the clientID.
+Use the method voucherStatusWithContendID to check if voucher is redeemable by the clientID.
 It takes two arguments:
 contentID - content ID that is marked as a voucher
 clientID -  client app identifier
